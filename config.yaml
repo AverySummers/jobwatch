@@ -1,0 +1,225 @@
+scoring:
+  min_score: 45
+  max_years_required: 3
+  locations:
+  - chicago
+  - ^new york
+  - \bnyc\b
+  - manhattan
+  - brooklyn
+  - queens
+  - bronx
+  location_points: 15
+  off_location_penalty: 20
+  required_title:
+  - analyst
+  - associate
+  - underwrit
+  reject_title:
+  - \bsenior\b
+  - \bsr\.?\b
+  - \bvice president\b|\bvp\b|\bdirector\b|\bprincipal\b|\bmanaging\b
+  - leasing|brokerage|investment sales|property manager|sales
+  - intern\b|internship
+  - software|engineer|data scientist|marketing|recruit
+  - developer\b|accountant|accounting|technical|compliance|business intelligence|\bit\b|systems|payroll|hr\b|legal|paralegal|insurance|tax\b
+  - property accountant|controller
+  - treasury|\badmin\b|azure|data engineer|data architect|program analyst|business analyst|operations analyst
+  title_boost:
+    acquisition: 20
+    underwrit: 18
+    asset management: 15
+    capital markets: 10
+    development|valuation: 10
+    real estate: 6
+    investment: 8
+    portfolio: 6
+    loan|originat|debt|credit: 6
+    energy|renewable|infrastructure|solar|wind|storage|project finance|power: 8
+    lending|lender: 6
+  text_boost:
+    argus: 8
+    multifamily|multi-family: 8
+    \bcfa\b: 4
+    excel: 3
+    financial model: 4
+  text_penalty:
+    mba required|mba preferred: -10
+    licensed|series (7|63|79): -8
+  hard_location: true
+  require_title_boost: true
+firms:
+- firm: Heitman
+  ats: smartrecruiters
+  slug: heitman
+  weight: 8
+- firm: Lincoln Property Company
+  ats: greenhouse
+  slug: lincoln
+  weight: 2
+- firm: Newcastle Investors
+  ats: greenhouse
+  slug: newcastleinvestors
+  weight: 6
+- firm: Colliers
+  ats: smartrecruiters
+  slug: colliers
+  weight: 1
+- firm: Berkadia
+  ats: smartrecruiters
+  slug: berkadia
+  weight: 2
+- firm: Northmarq
+  ats: greenhouse
+  slug: northmarq
+  weight: 2
+- firm: RXR
+  ats: greenhouse
+  slug: rxr
+  weight: 5
+- firm: Paramount Group
+  ats: smartrecruiters
+  slug: paramountgroup
+  weight: 3
+- firm: Arbor Realty Trust
+  ats: greenhouse
+  slug: arborrealtytrust
+  weight: 3
+- firm: Oak Hill Advisors
+  ats: greenhouse
+  slug: oakhilladvisors
+  weight: 1
+- firm: StepStone
+  ats: greenhouse
+  slug: stepstone
+  weight: 4
+feeds: []
+email_alerts: null
+weights:
+  Heitman: 8
+  Harrison Street: 8
+  Blue Owl Real Estate: 5
+  Golub & Company: 4
+  Waterton: 8
+  LaSalle Investment Management: 5
+  Magnolia Capital: 5
+  KURV Industrial: 2
+  Clear Investment Group: 8
+  Mapletree: 6
+  Equity Residential: 4
+  Equity LifeStyle Properties: 3
+  Mesirow: 4
+  Northern Trust Asset Management: 2
+  AMLI Residential: 8
+  Related Midwest: 8
+  Sterling Bay: 4
+  Hines: 6
+  Prime Group: 2
+  Lincoln Property Company: 2
+  Marquette Companies: 2
+  Newcastle Investors: 6
+  Newport Capital Partners: 6
+  Blue Vista Capital Management: 8
+  CRG: 4
+  Riverside Investment & Development: 3
+  Draper and Kramer: 2
+  LivCor: 3
+  First Industrial Realty Trust: 4
+  Realterm: 8
+  Invenergy: 4
+  Kroll: 3
+  Baker Tilly: 2
+  Atlas Asset Management: 2
+  Bender Companies: 3
+  Ryan Companies: 2
+  DWS: 3
+  PGIM Real Estate: 4
+  Article Student Living: 6
+  Standard Communities: 2
+  Lument: 4
+  UBS Asset Management: 6
+  BMO: 2
+  Walton Street Capital: 3
+  Cushman & Wakefield: 1
+  JLL: 2
+  CBRE: 2
+  Newmark: 2
+  Colliers: 1
+  Transwestern: 1
+  Berkadia: 2
+  Northmarq: 2
+  Ares Management: 6
+  StepStone: 4
+  Welltower: 3
+  Mid-America Real Estate Group: 3
+  Bluestone: 1
+  Prologis: 3
+  Duke Realty: 1
+  Mack Real Estate: 1
+  Murphy Real Estate: 1
+  Focus Development: 1
+  Habitat Company: 1
+  Cedar Street: 1
+  Blackstone: 6
+  Brookfield: 5
+  BGO: 4
+  Cerberus: 2
+  KKR: 4
+  Apollo: 3
+  Carlyle: 3
+  Starwood Capital: 5
+  Tishman Speyer: 6
+  RXR: 5
+  Related Companies: 6
+  Vornado: 4
+  SL Green: 4
+  Fortress: 3
+  Silverstein Properties: 3
+  Lightstone: 4
+  Taconic: 4
+  Angelo Gordon: 4
+  Madison International Realty: 4
+  Normandy: 5
+  Madison Realty Capital: 4
+  L+M Development Partners: 4
+  Two Trees: 3
+  Rudin: 3
+  Durst: 3
+  Extell: 2
+  Thor Equities: 4
+  Kushner Companies: 3
+  Savanna: 4
+  Fisher Brothers: 2
+  Paramount Group: 3
+  Empire State Realty Trust: 3
+  Veris Residential: 2
+  Square Mile Capital: 4
+  Meridian Capital Group: 2
+  Greystone: 2
+  Ladder Capital: 4
+  Arbor Realty Trust: 3
+  Nuveen Real Estate: 4
+  MetLife Investment Management: 3
+  Morgan Stanley Real Estate: 3
+  Goldman Sachs Real Estate: 3
+  Eastdil Secured: 2
+  Savills: 1
+  Eagle Rock Properties: 4
+  GAIA Real Estate: 4
+  Arch Street Capital Advisors: 4
+  JRE Partners: 4
+  Axim Real Estate Partners: 4
+  Crescent Sky Capital: 3
+  Bluecore Residential: 3
+  Stonehenge Partners: 2
+  Jamestown: 2
+  Rockefeller Group: 2
+  Metropolitan Partners Group: 3
+  Cammeby's: 2
+  Procida Realty: 2
+  Sapir Organization: 1
+  Brodsky Organization: 2
+  Rockpoint: 4
+  Oak Hill Advisors: 1
+inbox_file: inbox_jobs.json
+notify_min_score: 60

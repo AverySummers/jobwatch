@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""jobwatch runtime (slim).
+
+Usage:
+    python jobwatch.py run [--config config.yaml] [--out out]
+    python jobwatch.py discover https://firm.com/careers [...]
+"""
+import argparse
+import hashlib
+import html
+import json
+import re
+import sqlite3
+import sys
+import time
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+import yaml
+
+UA = "jobwatch/1.0 (personal job search; polite, low volume)"
+TIMEOUT = 20
+PAUSE = 0.7  # seconds between requests to the same run, keeps traffic human-sized
+
+
+def strip_html(s):
+    s = html.unescape(s or "")
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def make_job(source, firm, jid, title, location, url, posted="", desc=""):
+    return {
+        "id": hashlib.sha1(f"{source}|{firm}|{jid}".encode()).hexdigest()[:16],
+        "source": source,
+        "firm": firm,
+        "title": (title or "").strip(),
+        "location": (location or "").strip(),
+        "url": url or "",
+        "posted": posted or "",
+        "desc": strip_html(desc)[:6000],
+    }
+
+
+def get(session, url, **kw):
+    time.sleep(PAUSE)
+    r = session.get(url, timeout=TIMEOUT, **kw)
+    r.raise_for_status()
+    return r
+
+
+# Each fetcher takes (session, entry) and returns a list of normalized jobs.
+def fetch_greenhouse(s, e):
+    d = get(s, f"https://boards-api.greenhouse.io/v1/boards/{e['slug']}/jobs",
+            params={"content": "true"}).json()
+    return [make_job("greenhouse", e["firm"], j["id"], j["title"],
+                     (j.get("location") or {}).get("name"), j["absolute_url"],
+                     j.get("updated_at"), j.get("content"))
+            for j in d.get("jobs", [])]
+
+
+def fetch_lever(s, e):
+    d = get(s, f"https://api.lever.co/v0/postings/{e['slug']}", params={"mode": "json"}).json()
+    out = []
+    for j in d:
+        ts = j.get("createdAt")
+        posted = datetime.fromtimestamp(ts / 1000, timezone.utc).date().isoformat() if ts else ""
+        out.append(make_job("lever", e["firm"], j["id"], j["text"],
+                            (j.get("categories") or {}).get("location"), j["hostedUrl"],
+                            posted, j.get("descriptionPlain")))
+    return out
+
+
+def fetch_ashby(s, e):
+    d = get(s, f"https://api.ashbyhq.com/posting-api/job-board/{e['slug']}").json()
+    return [make_job("ashby", e["firm"], j["id"], j["title"], j.get("location"),
+                     j.get("jobUrl"), (j.get("publishedAt") or "")[:10],
+                     j.get("descriptionPlain"))
+            for j in d.get("jobs", [])]
+
+
+def fetch_smartrecruiters(s, e):
+    d = get(s, f"https://api.smartrecruiters.com/v1/companies/{e['slug']}/postings",
+            params={"limit": 100}).json()
+    out = []
+    for j in d.get("content", []):
+        loc = j.get("location") or {}
+        where = ", ".join(x for x in (loc.get("city"), loc.get("region")) if x)
+        out.append(make_job("smartrecruiters", e["firm"], j["id"], j["name"], where,
+                            f"https://jobs.smartrecruiters.com/{e['slug']}/{j['id']}",
+                            (j.get("releasedDate") or "")[:10]))
+    return out
+
+
+FETCHERS = {
+    "greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby,
+    "smartrecruiters": fetch_smartrecruiters,
+}
+
+
+def load_inbox(path):
+    """Jobs extracted from alert emails (Indeed, LinkedIn). The scheduled run reads the
+    mailbox through the Gmail connector and appends compact records here."""
+    p = Path(path)
+    if not p.exists():
+        return []
+    out = []
+    for r in json.loads(p.read_text()):
+        url = r.get("url") or (f"https://www.indeed.com/viewjob?jk={r['jk']}" if r.get("jk") else "")
+        out.append(make_job("email:" + r.get("via", "alert"), r["firm"], r.get("jk") or url or r["title"],
+                            r["title"], r.get("location", ""), url, r.get("seen", ""),
+                            " ".join(x for x in (r.get("salary", ""), r.get("snippet", "")) if x)))
+    return out
+
+
+def inbox_add(inbox_path, new_path):
+    """Append new records (a JSON list) to the inbox file, skipping ones already there."""
+    p = Path(inbox_path)
+    cur = json.loads(p.read_text()) if p.exists() else []
+    key = lambda r: (r.get("jk") or r.get("url") or r["title"], r["firm"])
+    have = {key(r) for r in cur}
+    add = [r for r in json.loads(Path(new_path).read_text()) if key(r) not in have]
+    p.write_text(json.dumps(cur + add, indent=1))
+    print(f"inbox: added {len(add)}, total {len(cur) + len(add)}")
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS jobs (
+  id TEXT PRIMARY KEY, source TEXT, firm TEXT, title TEXT, location TEXT, url TEXT,
+  posted TEXT, desc TEXT, score INTEGER, reasons TEXT,
+  first_seen TEXT, last_seen TEXT, closed INTEGER DEFAULT 0, status TEXT DEFAULT 'new');
+CREATE INDEX IF NOT EXISTS idx_dedupe ON jobs(firm, title, location);
+"""
+
+
+def open_db(path):
+    db = sqlite3.connect(path)
+    db.row_factory = sqlite3.Row
+    db.executescript(SCHEMA)
+    return db
+
+
+def norm_key(j):
+    f = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    return f(j["firm"]), f(j["title"]), f(j["location"].split(",")[0])
+
+
+def upsert(db, jobs, now):
+    """Returns the list of jobs that are genuinely new (not seen from any source)."""
+    new = []
+    for j in jobs:
+        row = db.execute("SELECT id FROM jobs WHERE id=?", (j["id"],)).fetchone()
+        if row:
+            db.execute("UPDATE jobs SET last_seen=?, closed=0, score=?, reasons=? WHERE id=?",
+                       (now, j["score"], j["reasons"], j["id"]))
+            continue
+        f, t, l = norm_key(j)  # cross source duplicate: same firm, title, city
+        dup = [r for r in db.execute("SELECT firm,title,location FROM jobs WHERE firm=? AND title=?",
+                                     (j["firm"], j["title"]))
+               if norm_key(dict(r)) == (f, t, l)]
+        if dup:
+            continue
+        db.execute("INSERT INTO jobs (id,source,firm,title,location,url,posted,desc,score,reasons,"
+                   "first_seen,last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                   (j["id"], j["source"], j["firm"], j["title"], j["location"], j["url"],
+                    j["posted"], j["desc"], j["score"], j["reasons"], now, now))
+        new.append(j)
+    return new
+
+
+FEED_SOURCES = tuple(FETCHERS)  # only these can prove a posting is gone; email alerts cannot
+
+
+def mark_closed(db, ok_firms, now):
+    """A posting that vanished from a direct feed that fetched fine is probably filled."""
+    gone = []
+    q = ",".join("?" * len(FEED_SOURCES))
+    for firm in ok_firms:
+        args = (firm, now, *FEED_SOURCES)
+        for r in db.execute(f"SELECT * FROM jobs WHERE firm=? AND closed=0 AND last_seen<? AND source IN ({q})", args):
+            gone.append(dict(r))
+        db.execute(f"UPDATE jobs SET closed=1 WHERE firm=? AND closed=0 AND last_seen<? AND source IN ({q})", args)
+    return gone
+
+
+def export_state(out_dir):
+    """Dump the seen-jobs table to state.json (small, text, easy to store)."""
+    db = open_db(Path(out_dir) / "jobs.db")
+    rows = [dict(r) for r in db.execute("SELECT * FROM jobs")]
+    for r in rows:
+        r["desc"] = (r.get("desc") or "")[:300]
+    Path(out_dir, "state.json").write_text(json.dumps(rows, separators=(",", ":")))
+    print(f"state exported: {len(rows)} jobs")
+
+
+def import_state(out_dir):
+    p = Path(out_dir) / "state.json"
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    db = open_db(Path(out_dir) / "jobs.db")
+    n = 0
+    if p.exists():
+        for r in json.loads(p.read_text()):
+            cols = ",".join(r)
+            db.execute(f"INSERT OR REPLACE INTO jobs ({cols}) VALUES ({','.join('?' * len(r))})", list(r.values()))
+            n += 1
+    db.commit()
+    print(f"state imported: {n} jobs")
+
+
+def score_job(j, cfg, firm_weight=0):
+    """Transparent rule based score, 0 to 100, plus plain language reasons.
+    Returns (score, reasons) or (0, reason) when a hard filter rejects the job."""
+    sc = cfg["scoring"]
+    title, loc = j["title"].lower(), j["location"].lower()
+    text = f"{title} {j['desc'].lower()}"
+
+    # "Associate/Senior Associate" is a range that includes the junior level, so keep it
+    check = re.sub(r"/\s*(senior|sr\.?)\s*(analyst|associate)", "", title)
+    for bad in sc["reject_title"]:
+        if re.search(bad, check):
+            return 0, f"rejected: title matches '{bad}'"
+    if not any(re.search(p, title) for p in sc["required_title"]):
+        return 0, "rejected: not an analyst/associate style title"
+
+    reasons, score = [], 30
+    hits = 0
+    for pat, pts in sc["title_boost"].items():
+        if re.search(pat, title):
+            score += pts
+            hits += 1
+            reasons.append(f"title: {pat}")
+    if sc.get("require_title_boost") and not hits:
+        return 0, "rejected: title has no real estate investment keyword"
+    for pat, pts in sc["text_boost"].items():
+        if re.search(pat, text):
+            score += pts
+            reasons.append(pat)
+    for pat, pts in sc["text_penalty"].items():
+        if re.search(pat, text):
+            score += pts
+            reasons.append(f"penalty: {pat}")
+
+    # multi-city postings ("New York | Charlotte"): match any one segment
+    segs = [x.strip() for x in re.split(r"[|;/]|\bor\b", loc)]
+    if loc and any(re.search(p, seg) for p in sc["locations"] for seg in segs):
+        score += sc["location_points"]
+        reasons.append("target city")
+    elif loc and not re.search(r"remote|hybrid|multiple|various|united states", loc):
+        if sc.get("hard_location"):
+            return 0, "rejected: outside target cities"
+        score -= sc["off_location_penalty"]
+        reasons.append("outside target cities")
+
+    yrs = [int(x) for x in re.findall(r"(\d+)\s*\+?\s*(?:-\s*\d+\s*)?(?:years|yrs)", text)]
+    if yrs and min(yrs) > sc["max_years_required"]:
+        score -= 25
+        reasons.append(f"asks {min(yrs)}+ years")
+
+    score += firm_weight
+    return max(0, min(100, score)), "; ".join(reasons)
+
+
+def render_digest(new, closed, top_open, stamp, failures):
+    def row(j):
+        return (f"<tr><td class=s>{j['score']}</td><td><a href='{html.escape(j['url'])}'>"
+                f"{html.escape(j['title'])}</a><br><span>{html.escape(j['firm'])} &middot; "
+                f"{html.escape(j['location'])} &middot; {html.escape(j['source'])}</span>"
+                f"<br><em>{html.escape(j['reasons'])}</em></td></tr>")
+    sec = lambda t, rows: (f"<h2>{t} ({len(rows)})</h2><table>{''.join(map(row, rows))}</table>"
+                           if rows else f"<h2>{t}</h2><p class=m>None today.</p>")
+    warn = (f"<p class=w>Sources that failed: {html.escape(', '.join(failures))}</p>" if failures else "")
+    return f"""<!DOCTYPE html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job digest</title>
+<meta name="claude:search" content="A daily ranked list of new real estate analyst and associate job postings in Chicago and New York, with a score and a short reason for each. Also shows best open roles and recently closed postings. Plain list layout, like a job board digest.">
+<style>body{{font:15px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}}
+table{{border-collapse:collapse;width:100%}}td{{padding:10px 8px;border-bottom:1px solid #e5e5e5;vertical-align:top}}
+td.s{{font-weight:700;font-size:20px;width:48px;color:#0b5}}span{{color:#666;font-size:13px}}em{{color:#888;font-size:12px}}
+.m{{color:#888}}.w{{background:#fff4e5;padding:8px 12px;border-radius:6px}}a{{color:#0645ad;text-decoration:none}}</style>
+<h1>Job digest</h1><p class=m>{stamp}</p>{warn}
+{sec('New matches', new)}{sec('Best open roles still live', top_open)}{sec('Recently closed', closed)}"""
+
+
+def collect(cfg, session):
+    jobs, failures, ok_firms = [], [], set()
+    weights = {}
+    for e in cfg.get("firms", []):
+        kind = e.get("ats")
+        weights[e["firm"]] = e.get("weight", 0)
+        if not kind or kind not in FETCHERS:
+            continue
+        try:
+            jobs += FETCHERS[kind](session, e)
+            ok_firms.add(e["firm"])
+        except Exception as ex:
+            failures.append(f"{e['firm']} ({kind}): {type(ex).__name__}")
+    if cfg.get("inbox_file"):
+        try:
+            jobs += load_inbox(cfg["inbox_file"])
+        except Exception as ex:
+            failures.append(f"inbox file: {type(ex).__name__}")
+    return jobs, failures, ok_firms, weights
+
+
+def weight_for(firm, cfg, direct):
+    if firm in direct:
+        return direct[firm]
+    n = re.sub(r"[^a-z0-9]", "", firm.lower())
+    for name, w in (cfg.get("weights") or {}).items():
+        m = re.sub(r"[^a-z0-9]", "", name.lower())
+        if m and (n == m or n.startswith(m)):
+            return w
+    return 0
+
+
+def run(cfg, out_dir, session=None):
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    session = session or requests.Session()
+    session.headers["User-Agent"] = UA
+    now = datetime.now(timezone.utc).isoformat(timespec="microseconds")
+    jobs, failures, ok_firms, weights = collect(cfg, session)
+
+    kept = []
+    for j in jobs:
+        j["score"], j["reasons"] = score_job(j, cfg, weight_for(j["firm"], cfg, weights))
+        if j["score"] >= cfg["scoring"]["min_score"]:
+            kept.append(j)
+
+    db = open_db(out / "jobs.db")
+    new = sorted(upsert(db, kept, now), key=lambda j: -j["score"])
+    closed = mark_closed(db, ok_firms, now)
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat(timespec="microseconds")
+    top_open = [dict(r) for r in db.execute(
+        "SELECT * FROM jobs WHERE closed=0 AND last_seen>? ORDER BY score DESC LIMIT 15", (cutoff,))]
+    db.commit()
+
+    (out / "digest.html").write_text(render_digest(new, closed, top_open, now, failures))
+    floor = cfg.get("notify_min_score", 60)
+    notify = [j for j in new if j["score"] >= floor]
+    (out / "latest.json").write_text(json.dumps(
+        {"run": now, "fetched": len(jobs), "kept": len(kept), "new": new, "closed": closed,
+         "failures": failures, "notify_min_score": floor, "notify": notify,
+         "publish_needed": bool(new or closed)}, indent=2))
+    print(f"fetched {len(jobs)} | kept {len(kept)} | new {len(new)} | closed {len(closed)} "
+          f"| failures {len(failures)} | notify {len(notify)}")
+    return new, closed, failures
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--config", default="config.yaml")
+    r.add_argument("--out", default="out")
+    ia = sub.add_parser("inbox-add")
+    ia.add_argument("new_file")
+    ia.add_argument("--inbox", default="inbox_jobs.json")
+    for name in ("export-state", "import-state"):
+        sp = sub.add_parser(name)
+        sp.add_argument("--out", default="out")
+    a = ap.parse_args()
+    if a.cmd == "run":
+        run(yaml.safe_load(Path(a.config).read_text()), a.out)
+    elif a.cmd == "export-state":
+        export_state(a.out)
+    elif a.cmd == "import-state":
+        import_state(a.out)
+    elif a.cmd == "inbox-add":
+        inbox_add(a.inbox, a.new_file)
+
+
+
+if __name__ == "__main__":
+    sys.exit(main())
