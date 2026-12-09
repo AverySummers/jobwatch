@@ -321,6 +321,16 @@ def run(cfg, out_dir, session=None):
     now = datetime.now(timezone.utc).isoformat(timespec="microseconds")
     jobs, failures, ok_firms, weights = collect(cfg, session)
 
+    max_age = cfg.get("max_age_days")
+    if max_age:
+        today = datetime.now(timezone.utc).date()
+        def fresh(j):
+            try:
+                return (today - datetime.fromisoformat(j["posted"][:10]).date()).days <= max_age
+            except ValueError:
+                return True  # posted date unknown: keep
+        jobs = [j for j in jobs if fresh(j)]
+
     kept = []
     for j in jobs:
         j["score"], j["reasons"] = score_job(j, cfg, weight_for(j["firm"], cfg, weights))

@@ -222,4 +222,5 @@ weights:
   Rockpoint: 4
   Oak Hill Advisors: 1
 inbox_file: inbox_jobs.json
+max_age_days: 7
 notify_min_score: 60
