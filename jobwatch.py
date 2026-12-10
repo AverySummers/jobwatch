@@ -353,9 +353,21 @@ def score_job(j, cfg, firm_weight=0):
 
     # Years of experience asked for ("3+ years", "2 to 4 years"). Numbers of 10 or more are company
     # boilerplate ("over 30 years of experience"), so ignore them. The lowest figure is the entry bar.
-    yrs = [int(x) for x in re.findall(r"(\d+)\s*\+?\s*(?:(?:-|to)\s*\d+\s*)?(?:years|yrs)", text) if int(x) < 10]
-    if yrs and min(yrs) >= sc.get("reject_years_at_least", 99):
-        return 0, f"rejected: asks {min(yrs)}+ years of experience"
+    # years of experience: the stated cap is 3. A range is judged by its upper end
+    # ("1-3" ok, "2-5" rejected); a single figure or "N+" is rejected at 3 or more.
+    cap = sc.get("reject_years_at_least", 99)
+    asks = []
+    for m in re.finditer(r"(\d+)\s*\+?\s*(?:(?:-|\u2013|to)\s*(\d+)\s*)?(?:years|yrs)", text):
+        lo = int(m.group(1))
+        hi = int(m.group(2)) if m.group(2) else None
+        if lo < 10:
+            asks.append((lo, hi))
+    if asks:
+        lo, hi = min(asks, key=lambda a: (a[0], a[1] or 0))
+        if hi is not None and hi > cap:
+            return 0, f"rejected: asks {lo}-{hi} years of experience"
+        if hi is None and lo >= cap:
+            return 0, f"rejected: asks {lo}+ years of experience"
 
     score += firm_weight
     return max(0, min(100, score)), "; ".join(reasons)
