@@ -1,44 +1,11 @@
 {
-  "run": "2026-12-10T00:17:53.423356+00:00",
-  "fetched": 52,
-  "kept": 5,
+  "run": "2026-12-10T01:17:49.833433+00:00",
+  "fetched": 204,
+  "kept": 7,
   "new": [],
-  "closed": [
-    {
-      "id": "39a86a3208d92f48",
-      "source": "greenhouse",
-      "firm": "StepStone",
-      "title": "Analyst/Associate, Co-Investment Monitoring - Private Debt",
-      "location": "New York | Charlotte",
-      "url": "https://www.stepstonegroup.com/current-opportunities/?gh_jid=8412674",
-      "posted": "2026-11-24T14:06:02-05:00",
-      "desc": "We are global private markets specialists&nbsp;delivering tailored investment solutions,&nbsp;advisory services, and impactful, data driven&nbsp;insights to the world\u2019s investors.&nbsp;Leveraging the power of our platform and&nbsp;our peerless intelligence across sectors,&nbsp;strategies, and geogra",
-      "score": 66,
-      "reasons": "title: investment; title: loan|originat|debt|credit; excel; target city",
-      "first_seen": "2026-12-09T23:56:40.308498+00:00",
-      "last_seen": "2026-12-09T23:56:40.308498+00:00",
-      "closed": 0,
-      "status": "new"
-    },
-    {
-      "id": "5325bfbd0bbdf349",
-      "source": "greenhouse",
-      "firm": "StepStone",
-      "title": "Associate/Senior Associate, Investments - Real Estate",
-      "location": "Chicago",
-      "url": "https://www.stepstonegroup.com/current-opportunities/?gh_jid=7917701",
-      "posted": "2026-11-02T15:55:22-05:00",
-      "desc": "We are global private markets specialists&nbsp;delivering tailored investment solutions,&nbsp;advisory services, and impactful, data driven&nbsp;insights to the world\u2019s investors.&nbsp;Leveraging the power of our platform and&nbsp;our peerless intelligence across sectors,&nbsp;strategies, and geogra",
-      "score": 53,
-      "reasons": "title: real estate; title: investment; argus; excel; financial model; target city; asks 4+ years",
-      "first_seen": "2026-12-09T23:56:40.308498+00:00",
-      "last_seen": "2026-12-09T23:56:40.308498+00:00",
-      "closed": 0,
-      "status": "new"
-    }
-  ],
+  "closed": [],
   "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
