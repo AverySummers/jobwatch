@@ -1,6 +1,7 @@
 scoring:
   min_score: 45
   max_years_required: 3
+  reject_years_at_least: 3
   locations:
   - chicago
   - ^new york

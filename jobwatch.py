@@ -351,10 +351,11 @@ def score_job(j, cfg, firm_weight=0):
         score -= sc["off_location_penalty"]
         reasons.append("outside target cities")
 
-    yrs = [int(x) for x in re.findall(r"(\d+)\s*\+?\s*(?:-\s*\d+\s*)?(?:years|yrs)", text)]
-    if yrs and min(yrs) > sc["max_years_required"]:
-        score -= 25
-        reasons.append(f"asks {min(yrs)}+ years")
+    # Years of experience asked for ("3+ years", "2 to 4 years"). Numbers of 10 or more are company
+    # boilerplate ("over 30 years of experience"), so ignore them. The lowest figure is the entry bar.
+    yrs = [int(x) for x in re.findall(r"(\d+)\s*\+?\s*(?:(?:-|to)\s*\d+\s*)?(?:years|yrs)", text) if int(x) < 10]
+    if yrs and min(yrs) >= sc.get("reject_years_at_least", 99):
+        return 0, f"rejected: asks {min(yrs)}+ years of experience"
 
     score += firm_weight
     return max(0, min(100, score)), "; ".join(reasons)
@@ -465,6 +466,7 @@ def run(cfg, out_dir, session=None):
         db.execute("UPDATE jobs SET status='baseline' WHERE id=?", (j["id"],))
     new = sorted(new, key=lambda j: -j["score"])
     closed = mark_closed(db, ok_firms, now)
+    db.execute("UPDATE jobs SET closed=1 WHERE source LIKE 'email:%' AND last_seen<? AND closed=0", (now,))
     cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat(timespec="microseconds")
     top_open = [dict(r) for r in db.execute(
         "SELECT * FROM jobs WHERE closed=0 AND last_seen>? ORDER BY score DESC LIMIT 15", (cutoff,))]
