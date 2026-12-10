@@ -143,10 +143,42 @@ def fetch_workable(s, e):
     return out
 
 
+def _workday_posted(txt):
+    """'Posted Today' / 'Posted 3 Days Ago' / 'Posted 30+ Days Ago' -> ISO date, or '' if unknown."""
+    t = (txt or "").lower()
+    today = datetime.now(timezone.utc).date()
+    if "today" in t:
+        return today.isoformat()
+    if "yesterday" in t:
+        return (today - timedelta(days=1)).isoformat()
+    m = re.search(r"(\d+)\+?\s*days?", t)
+    return (today - timedelta(days=int(m.group(1)))).isoformat() if m else ""
+
+
+def fetch_workday(s, e):
+    """e needs host (firm.wdN.myworkdayjobs.com), tenant, site."""
+    base = f"https://{e['host']}/wday/cxs/{e['tenant']}/{e['site']}/jobs"
+    out, offset = [], 0
+    while offset < 300:
+        time.sleep(PAUSE)
+        r = s.post(base, json={"appliedFacets": {}, "limit": 20, "offset": offset,
+                               "searchText": e.get("search", "")}, timeout=TIMEOUT)
+        r.raise_for_status()
+        posts = r.json().get("jobPostings", [])
+        if not posts:
+            break
+        for j in posts:
+            path = j.get("externalPath", "")
+            out.append(make_job("workday", e["firm"], path, j.get("title"), j.get("locationsText"),
+                                f"https://{e['host']}/{e['site']}{path}", _workday_posted(j.get("postedOn"))))
+        offset += 20
+    return out
+
+
 FETCHERS = {
     "greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby,
     "smartrecruiters": fetch_smartrecruiters, "icims": fetch_icims,
-    "workable": fetch_workable,
+    "workable": fetch_workable, "workday": fetch_workday,
 }
 
 
@@ -220,7 +252,7 @@ def upsert(db, jobs, now):
     return new
 
 
-UNDATED = {"icims"}
+UNDATED = {"icims", "workday"}
 FEED_SOURCES = tuple(FETCHERS)  # only these can prove a posting is gone; email alerts cannot
 
 
