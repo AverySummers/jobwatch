@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open jobs, last 7 days</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+h1{margin-bottom:.2rem}table{border-collapse:collapse;width:100%}
+td{padding:10px 8px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+td.s{font-weight:700;font-size:20px;width:48px;color:#0b5}
+span{color:#666;font-size:13px}.m{color:#888}a{color:#0645ad;text-decoration:none}
+button{font:inherit;padding:6px 14px;border:1px solid #ccc;border-radius:8px;background:#f6f6f6;cursor:pointer}
+button:disabled{opacity:.5}
+</style></head><body>
+<h1>Open jobs, last 7 days</h1>
+<p class="m" id="meta">Loading...</p>
+<p><button id="btn">Refresh</button></p>
+<table id="list"></table>
+<script>
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAX_AGE=7;
+async function load(){
+  const btn=document.getElementById("btn"),meta=document.getElementById("meta");
+  btn.disabled=true;meta.textContent="Loading...";
+  try{
+    const t=Date.now();
+    const [jobs,latest]=await Promise.all([
+      fetch("state.json?t="+t,{cache:"no-store"}).then(r=>r.json()),
+      fetch("latest.json?t="+t,{cache:"no-store"}).then(r=>r.json()).catch(()=>null)
+    ]);
+    const today=new Date();today.setHours(0,0,0,0);
+    const rows=[];
+    for(const j of jobs){
+      if(j.closed)continue;
+      const d=new Date((j.posted||"").slice(0,10)+"T00:00:00");
+      const age=isNaN(d)?null:Math.round((today-d)/864e5);
+      if(age!==null&&age>MAX_AGE)continue;
+      rows.push([j,age]);
+    }
+    rows.sort((a,b)=>b[0].score-a[0].score||(a[1]??99)-(b[1]??99));
+    const ago=a=>a===null?"date unknown":a<=0?"posted today":"posted "+a+" day"+(a==1?"":"s")+" ago";
+    document.getElementById("list").innerHTML=rows.map(([j,a])=>
+      `<tr><td class="s">${esc(j.score)}</td><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a><br><span>${esc(j.firm)} &middot; ${esc(j.location)} &middot; ${ago(a)}</span></td></tr>`).join("");
+    const when=latest&&latest.run?new Date(latest.run).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"unknown";
+    meta.textContent=rows.length+" open roles posted in the past week, best fit first. Last checked "+when+".";
+  }catch(e){meta.textContent="Could not load the job list. Try again in a minute."}
+  btn.disabled=false;
+}
+document.getElementById("btn").onclick=load;load();
+</script></body></html>
