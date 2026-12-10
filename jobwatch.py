@@ -267,6 +267,7 @@ def upsert(db, jobs, now):
 
 
 UNDATED = {"icims", "workday", "jobvite"}
+DETAIL_PAGES = {"icims", "jobvite"}  # sources whose list pages carry no requirements text
 FEED_SOURCES = tuple(FETCHERS)  # only these can prove a posting is gone; email alerts cannot
 
 
@@ -430,7 +431,20 @@ def run(cfg, out_dir, session=None):
 
     kept = []
     for j in jobs:
-        j["score"], j["reasons"] = score_job(j, cfg, weight_for(j["firm"], cfg, weights))
+        w = weight_for(j["firm"], cfg, weights)
+        j["score"], j["reasons"] = score_job(j, cfg, w)
+        if j["score"] >= cfg["scoring"]["min_score"] and j["source"] in DETAIL_PAGES and len(j["desc"]) < 600:
+            # list pages show only a title: read the full posting so the years of experience
+            # requirement (and other text signals) count before we alert on it
+            try:
+                time.sleep(PAUSE)
+                r = session.get(j["url"], timeout=TIMEOUT)
+                r.raise_for_status()
+                body = re.sub(r"(?is)<(script|style|head).*?</\1>", " ", r.text)
+                j["desc"] = strip_html(body)[:6000]
+                j["score"], j["reasons"] = score_job(j, cfg, w)
+            except Exception:
+                pass  # keep the title-only score
         if j["score"] >= cfg["scoring"]["min_score"]:
             kept.append(j)
 
