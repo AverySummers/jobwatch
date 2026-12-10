@@ -175,10 +175,24 @@ def fetch_workday(s, e):
     return out
 
 
+def fetch_jobvite(s, e):
+    """Jobvite career pages list every opening in one HTML table. No posted date."""
+    html_ = get(s, f"https://jobs.jobvite.com/{e['slug']}/jobs").text
+    out = []
+    for href, title, loc in re.findall(
+            r'<td class="jv-job-list-name">\s*<a href="([^"]+)">(.*?)</a>.*?<td class="jv-job-list-location">(.*?)</td>',
+            html_, re.S):
+        loc = re.sub(r"\s+", " ", strip_html(loc))
+        out.append(make_job("jobvite", e["firm"], href, strip_html(title), loc,
+                            "https://jobs.jobvite.com" + href))
+    return out
+
+
 FETCHERS = {
     "greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby,
     "smartrecruiters": fetch_smartrecruiters, "icims": fetch_icims,
     "workable": fetch_workable, "workday": fetch_workday,
+    "jobvite": fetch_jobvite,
 }
 
 
@@ -252,7 +266,7 @@ def upsert(db, jobs, now):
     return new
 
 
-UNDATED = {"icims", "workday"}
+UNDATED = {"icims", "workday", "jobvite"}
 FEED_SOURCES = tuple(FETCHERS)  # only these can prove a posting is gone; email alerts cannot
 
 

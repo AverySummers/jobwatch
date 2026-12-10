@@ -49,6 +49,10 @@ scoring:
   hard_location: true
   require_title_boost: true
 firms:
+- firm: Starwood Capital
+  ats: jobvite
+  slug: starwoodcapitalgroup
+  weight: 5
 - firm: Harrison Street
   ats: lever
   slug: harrisonst
