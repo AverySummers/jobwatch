@@ -1,28 +1,13 @@
 {
-  "run": "2026-12-10T03:17:48.945222+00:00",
+  "run": "2026-12-10T12:17:46.584868+00:00",
   "fetched": 204,
   "kept": 4,
   "new": [],
-  "closed": [
-    {
-      "id": "c5e1efe1b9c09d73",
-      "source": "greenhouse",
-      "firm": "Oak Hill Advisors",
-      "title": "Investment Associate - Distressed Debt & Special Situations",
-      "location": "New York, NY, USA",
-      "url": "https://job-boards.greenhouse.io/oakhilladvisors/jobs/4357741009",
-      "posted": "2026-12-07T10:51:30-05:00",
-      "desc": "About Oak Hill Advisors Oak Hill Advisors, L.P., including its affiliated investment advisors (the \u201cFirm\u201d or \u201cOHA\u201d), is a leading global credit-focused alternative asset manager with over 30 years of investment experience. OHA works with institutions and individuals and seeks to deliver a consistent",
-      "score": 67,
-      "reasons": "title: investment; title: loan|originat|debt|credit; excel; financial model; target city",
-      "first_seen": "2026-12-09T23:56:40.308498+00:00",
-      "last_seen": "2026-12-10T02:17:56.535069+00:00",
-      "closed": 0,
-      "status": "new"
-    }
+  "closed": [],
+  "failures": [
+    "Greystone (workable): HTTPError"
   ],
-  "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
