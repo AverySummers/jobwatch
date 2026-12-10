@@ -49,6 +49,18 @@ scoring:
   hard_location: true
   require_title_boost: true
 firms:
+- firm: Harrison Street
+  ats: lever
+  slug: harrisonst
+  weight: 8
+- firm: Greystone
+  ats: workable
+  slug: greystone
+  weight: 2
+- firm: Hines
+  ats: icims
+  host: careers-hines.icims.com
+  weight: 6
 - firm: Heitman
   ats: smartrecruiters
   slug: heitman

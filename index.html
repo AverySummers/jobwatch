@@ -30,7 +30,8 @@ async function load(){
     const rows=[];
     for(const j of jobs){
       if(j.closed)continue;
-      const d=new Date((j.posted||"").slice(0,10)+"T00:00:00");
+      if(j.status==='baseline'&&!j.posted)continue;
+      const d=new Date((j.posted||(j.source==="icims"?j.first_seen:"")||"").slice(0,10)+"T00:00:00");
       const age=isNaN(d)?null:Math.round((today-d)/864e5);
       if(age!==null&&age>MAX_AGE)continue;
       rows.push([j,age]);

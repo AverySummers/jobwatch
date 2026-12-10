@@ -94,9 +94,59 @@ def fetch_smartrecruiters(s, e):
     return out
 
 
+def _icims_location(loc):
+    """US-IL-Chicago | US-NY-New York -> Chicago, IL | New York, NY (so location matching works)."""
+    parts = []
+    for seg in re.split(r"\s*\|\s*", (loc or "").strip()):
+        m = re.match(r"^US-([A-Z]{2})-(.+)$", seg)
+        parts.append(f"{m.group(2).strip()}, {m.group(1)}" if m else seg)
+    return " | ".join(p for p in parts if p)
+
+
+def fetch_icims(s, e):
+    """iCIMS careers portals have no JSON feed, so read the public search pages.
+    e needs host (careers-firm.icims.com). Pages carry no posted date."""
+    out, seen = [], set()
+    for page in range(20):
+        time.sleep(PAUSE)
+        r = s.get(f"https://{e['host']}/jobs/search", params={"ss": 1, "in_iframe": 1, "pr": page},
+                  timeout=TIMEOUT)
+        r.raise_for_status()
+        cards = re.findall(r'<li class="iCIMS_JobCardItem">(.*?)</li>', r.text, re.S)
+        if not cards:
+            break
+        fresh = 0
+        for c in cards:
+            m = re.search(r'href="(https://[^"]+/jobs/(\d+)/[^"?]*/job)[^"]*"[^>]*title="[^"]*"', c)
+            if not m or m.group(2) in seen:
+                continue
+            seen.add(m.group(2))
+            fresh += 1
+            title = strip_html((re.search(r"<h3[^>]*>(.*?)</h3>", c, re.S) or [None, ""])[1])
+            loc = strip_html((re.search(r'Job Locations</span>\s*<span[^>]*>(.*?)</span>', c, re.S) or [None, ""])[1])
+            desc = (re.search(r'class="col-xs-12 description">(.*?)</div>', c, re.S) or [None, ""])[1]
+            out.append(make_job("icims", e["firm"], m.group(2), title, _icims_location(loc), m.group(1), "", desc))
+        if not fresh:
+            break
+    return out
+
+
+def fetch_workable(s, e):
+    d = get(s, f"https://apply.workable.com/api/v1/widget/accounts/{e['slug']}",
+            params={"details": "true"}).json()
+    out = []
+    for j in d.get("jobs", []):
+        where = ", ".join(x for x in (j.get("city"), j.get("state") or j.get("country")) if x)
+        out.append(make_job("workable", e["firm"], j.get("shortcode") or j.get("title"), j.get("title"),
+                            where, j.get("url") or j.get("application_url"),
+                            (j.get("published_on") or j.get("created_at") or ""), j.get("description")))
+    return out
+
+
 FETCHERS = {
     "greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby,
-    "smartrecruiters": fetch_smartrecruiters,
+    "smartrecruiters": fetch_smartrecruiters, "icims": fetch_icims,
+    "workable": fetch_workable,
 }
 
 
@@ -170,6 +220,7 @@ def upsert(db, jobs, now):
     return new
 
 
+UNDATED = {"icims"}
 FEED_SOURCES = tuple(FETCHERS)  # only these can prove a posting is gone; email alerts cannot
 
 
@@ -338,7 +389,21 @@ def run(cfg, out_dir, session=None):
             kept.append(j)
 
     db = open_db(out / "jobs.db")
-    new = sorted(upsert(db, kept, now), key=lambda j: -j["score"])
+    new = upsert(db, kept, now)
+    # Sources with no posted date (iCIMS): the first time a firm is read, everything on its
+    # board counts as already seen, so only postings that appear afterwards trigger alerts.
+    undated = {e["firm"] for e in cfg.get("firms", []) if e.get("ats") in UNDATED}
+    based = {r["firm"] for r in db.execute("SELECT firm FROM jobs WHERE source='baseline'")}
+    is_base = lambda j: j["firm"] in undated and j["firm"] not in based and not j["posted"]
+    upsert_silent = [j for j in new if is_base(j)]
+    new = [j for j in new if not is_base(j)]
+    for firm in sorted((undated & ok_firms) - based):
+        db.execute("INSERT OR IGNORE INTO jobs (id,source,firm,title,location,url,posted,desc,score,reasons,"
+                   "first_seen,last_seen,closed,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,'baseline')",
+                   ("baseline:" + firm, "baseline", firm, "", "", "", "", "", 0, "", now, now))
+    for j in upsert_silent:
+        db.execute("UPDATE jobs SET status='baseline' WHERE id=?", (j["id"],))
+    new = sorted(new, key=lambda j: -j["score"])
     closed = mark_closed(db, ok_firms, now)
     cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat(timespec="microseconds")
     top_open = [dict(r) for r in db.execute(
