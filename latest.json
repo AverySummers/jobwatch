@@ -1,11 +1,44 @@
 {
-  "run": "2026-12-10T01:17:49.833433+00:00",
+  "run": "2026-12-10T02:17:56.535069+00:00",
   "fetched": 204,
-  "kept": 7,
+  "kept": 5,
   "new": [],
-  "closed": [],
+  "closed": [
+    {
+      "id": "dd54794b1553a94b",
+      "source": "jobvite",
+      "firm": "Starwood Capital",
+      "title": "Commercial Asset Management Associate",
+      "location": "New York, New York",
+      "url": "https://jobs.jobvite.com/starwoodcapitalgroup/job/ownHAfwU",
+      "posted": "",
+      "desc": "",
+      "score": 65,
+      "reasons": "title: asset management; target city",
+      "first_seen": "2026-12-10T01:17:49.833433+00:00",
+      "last_seen": "2026-12-10T01:17:49.833433+00:00",
+      "closed": 0,
+      "status": "baseline"
+    },
+    {
+      "id": "d93ff51fd2492e69",
+      "source": "jobvite",
+      "firm": "Starwood Capital",
+      "title": "Hotel Asset Management Associate",
+      "location": "New York, New York",
+      "url": "https://jobs.jobvite.com/starwoodcapitalgroup/job/oGRRAfwI",
+      "posted": "",
+      "desc": "",
+      "score": 65,
+      "reasons": "title: asset management; target city",
+      "first_seen": "2026-12-10T01:17:49.833433+00:00",
+      "last_seen": "2026-12-10T01:17:49.833433+00:00",
+      "closed": 0,
+      "status": "baseline"
+    }
+  ],
   "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
