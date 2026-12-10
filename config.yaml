@@ -25,13 +25,14 @@ scoring:
   - software|engineer|data scientist|marketing|recruit
   - developer\b|accountant|accounting|technical|compliance|business intelligence|\bit\b|systems|payroll|hr\b|legal|paralegal|insurance|tax\b
   - property accountant|controller
+  - business development|sales development|product development|talent development|software development
   - treasury|\badmin\b|azure|data engineer|data architect|program analyst|business analyst|operations analyst
   title_boost:
     acquisition: 20
     underwrit: 18
     asset management: 15
     capital markets: 10
-    development|valuation: 10
+    development|valuation: 14
     real estate: 6
     investment: 8
     portfolio: 6
