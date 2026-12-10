@@ -1,12 +1,10 @@
 {
-  "run": "2026-12-10T13:17:50.464650+00:00",
+  "run": "2026-12-10T14:17:40.735379+00:00",
   "fetched": 204,
   "kept": 4,
   "new": [],
   "closed": [],
-  "failures": [
-    "Greystone (workable): HTTPError"
-  ],
+  "failures": [],
   "notify_min_score": 60,
   "notify": [],
   "publish_needed": false
