@@ -9,14 +9,21 @@ td.s{font-weight:700;font-size:20px;width:48px;color:#0b5}
 span{color:#666;font-size:13px}.m{color:#888}a{color:#0645ad;text-decoration:none}
 button{font:inherit;padding:6px 14px;border:1px solid #ccc;border-radius:8px;background:#f6f6f6;cursor:pointer}
 button:disabled{opacity:.5}
+tr.done td{opacity:.45}tr.applied td.t{box-shadow:inset 3px 0 0 #0b5}
+.ck{display:flex;gap:14px;margin-top:6px;font-size:13px;color:#444}.ck label{cursor:pointer;display:flex;gap:5px;align-items:center}.ck input{width:18px;height:18px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar label{font-size:14px;cursor:pointer}
 </style></head><body>
 <h1>Open jobs, last 7 days</h1>
 <p class="m" id="meta">Loading...</p>
-<p><button id="btn">Refresh</button></p>
+<p class="bar"><button id="btn">Refresh</button><label><input type="checkbox" id="hide"> Hide reviewed and applied</label></p>
 <table id="list"></table>
 <script>
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MAX_AGE=7;
+const MAX_AGE=7,KEY="jobwatch-marks";
+let marks={};try{marks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(marks))}catch(e){}};
+let ROWS=[],LATEST=null;
+const fmt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
 async function load(){
   const btn=document.getElementById("btn"),meta=document.getElementById("meta");
   btn.disabled=true;meta.textContent="Loading...";
@@ -38,12 +45,28 @@ async function load(){
     }
     rows.sort((a,b)=>b[0].score-a[0].score||(a[1]??99)-(b[1]??99));
     const ago=a=>a===null?"date unknown":a<=0?"posted today":"posted "+a+" day"+(a==1?"":"s")+" ago";
-    document.getElementById("list").innerHTML=rows.map(([j,a])=>
-      `<tr><td class="s">${esc(j.score)}</td><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a><br><span>${esc(j.firm)} &middot; ${esc(j.location)} &middot; ${ago(a)}</span></td></tr>`).join("");
-    const when=latest&&latest.run?new Date(latest.run).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"unknown";
-    meta.textContent=rows.length+" open roles posted in the past week, best fit first. Last checked "+when+".";
+    ROWS=rows;LATEST=latest;render();
   }catch(e){meta.textContent="Could not load the job list. Try again in a minute."}
   btn.disabled=false;
 }
+function render(){
+  const hide=document.getElementById("hide").checked,meta=document.getElementById("meta");
+  const ago=a=>a===null?"date unknown":a<=0?"posted today":"posted "+a+" day"+(a==1?"":"s")+" ago";
+  const shown=ROWS.filter(([j])=>!(hide&&(marks[j.id]||{}).r||hide&&(marks[j.id]||{}).a));
+  document.getElementById("list").innerHTML=shown.map(([j,a])=>{
+    const m=marks[j.id]||{};
+    return `<tr class="${m.r||m.a?"done":""} ${m.a?"applied":""}"><td class="s">${esc(j.score)}</td><td class="t"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a><br><span>${esc(j.firm)} &middot; ${esc(j.location)} &middot; ${ago(a)}</span><br><span>Added ${esc(fmt(j.first_seen))}</span><div class="ck"><label><input type="checkbox" data-id="${esc(j.id)}" data-k="r" ${m.r?"checked":""}> Reviewed</label><label><input type="checkbox" data-id="${esc(j.id)}" data-k="a" ${m.a?"checked":""}> Applied</label></div></td></tr>`}).join("");
+  const when=LATEST&&LATEST.run?fmt(LATEST.run):"unknown";
+  const left=ROWS.filter(([j])=>!(marks[j.id]||{}).r&&!(marks[j.id]||{}).a).length;
+  meta.textContent=ROWS.length+" open roles posted in the past week, "+left+" not yet reviewed, best fit first. Last checked "+when+".";
+}
+document.getElementById("list").addEventListener("change",e=>{
+  const c=e.target;if(!c.dataset.id)return;
+  const m=marks[c.dataset.id]=marks[c.dataset.id]||{};
+  m[c.dataset.k]=c.checked?1:0;
+  if(c.dataset.k==="a"&&c.checked)m.r=1;
+  save();render();
+});
+document.getElementById("hide").onchange=render;
 document.getElementById("btn").onclick=load;load();
 </script></body></html>
