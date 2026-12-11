@@ -1,75 +1,11 @@
 {
-  "run": "2026-12-11T12:17:53.177797+00:00",
+  "run": "2026-12-11T13:17:59.833371+00:00",
   "fetched": 241,
   "kept": 15,
-  "new": [
-    {
-      "id": "72220730dedf74e3",
-      "source": "email:indeed",
-      "firm": "KKR",
-      "title": "C&M - US Credit Solutions Group (Private Credit/Direct Lending) - Associate/Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=1c22df2d5cdbc5c9",
-      "posted": "2026-12-11",
-      "desc": "$150,000 - $175,000 a year Private credit and direct lending within the US Credit Solutions Group.",
-      "score": 61,
-      "reasons": "title: loan|originat|debt|credit; title: lending|lender; target city"
-    },
-    {
-      "id": "a083655dccc6ee49",
-      "source": "email:indeed",
-      "firm": "International Literary Properties",
-      "title": "Corporate Development Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=ede9136b0b56d5d7",
-      "posted": "2026-12-11",
-      "desc": "$90,000 - $100,000 a year FP&A workstreams, revenue and EBITDA forecasts for owned IP reflecting valuation assumptions.",
-      "score": 55,
-      "reasons": "title: development|valuation; target city"
-    },
-    {
-      "id": "c204cb812990ad70",
-      "source": "email:indeed",
-      "firm": "Populous",
-      "title": "Analyst, Real Estate Strategy",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=e7be15f3a12b0c81",
-      "posted": "2026-12-11",
-      "desc": "$84,000 - $100,000 a year Real estate analysis methodologies, market analysis, precedent project analysis, basic financial modeling.",
-      "score": 55,
-      "reasons": "title: real estate; financial model; target city"
-    },
-    {
-      "id": "dba956312e53d3d2",
-      "source": "email:indeed",
-      "firm": "Morningstar DBRS",
-      "title": "North American CMBS Credit Ratings, Analyst \u2013 Chicago",
-      "location": "Chicago, IL",
-      "url": "https://www.indeed.com/viewjob?jk=007275b31d7fe64a",
-      "posted": "2026-12-11",
-      "desc": "$92,000 - $115,817 a year Prepare underwriting templates for credit analysis of commercial real estate assets. Serve as backup analyst for CMBS transactions.",
-      "score": 51,
-      "reasons": "title: loan|originat|debt|credit; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
-  "failures": [
-    "Greystone (workable): HTTPError"
-  ],
+  "failures": [],
   "notify_min_score": 60,
-  "notify": [
-    {
-      "id": "72220730dedf74e3",
-      "source": "email:indeed",
-      "firm": "KKR",
-      "title": "C&M - US Credit Solutions Group (Private Credit/Direct Lending) - Associate/Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=1c22df2d5cdbc5c9",
-      "posted": "2026-12-11",
-      "desc": "$150,000 - $175,000 a year Private credit and direct lending within the US Credit Solutions Group.",
-      "score": 61,
-      "reasons": "title: loan|originat|debt|credit; title: lending|lender; target city"
-    }
-  ],
-  "publish_needed": true
+  "notify": [],
+  "publish_needed": false
 }
