@@ -1,120 +1,74 @@
 {
-  "run": "2026-12-11T03:17:49.399820+00:00",
-  "fetched": 223,
-  "kept": 11,
+  "run": "2026-12-11T12:17:53.177797+00:00",
+  "fetched": 241,
+  "kept": 15,
   "new": [
     {
-      "id": "e007ab4891184790",
-      "source": "email:indeed",
-      "firm": "StepStone Group",
-      "title": "Analyst/Associate, Co-Investment Monitoring - Private Debt",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=f48e00cb0bb08076",
-      "posted": "2026-12-11",
-      "desc": "$100,000 - $140,000 a year Up to 2 years of experience in banking, consulting, asset management or private markets.",
-      "score": 63,
-      "reasons": "title: investment; title: loan|originat|debt|credit; target city"
-    },
-    {
-      "id": "2b48c66b86d970b6",
-      "source": "email:indeed",
-      "firm": "Swiss Re",
-      "title": "Asset Management - Derivatives Trade Support & Documentation Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=41cf35d950521cda",
-      "posted": "2026-12-11",
-      "desc": "$96,000 - $144,000 a year Trade capture, reconciliation and lifecycle management.",
-      "score": 60,
-      "reasons": "title: asset management; target city"
-    },
-    {
-      "id": "03176d22185011bb",
-      "source": "email:indeed",
-      "firm": "Eagle Rock Properties",
-      "title": "Analyst, FP&A & Capital Markets",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=46caa5c3ed051bae",
-      "posted": "2026-12-11",
-      "desc": "$80,000 - $100,000 a year Fund cash management, capital calls, debt financings.",
-      "score": 59,
-      "reasons": "title: capital markets; target city"
-    },
-    {
-      "id": "2002b1ea25f0c90e",
+      "id": "72220730dedf74e3",
       "source": "email:indeed",
       "firm": "KKR",
-      "title": "Portfolio Construction & Asset Allocation Analyst / Associate (Private Market)",
+      "title": "C&M - US Credit Solutions Group (Private Credit/Direct Lending) - Associate/Analyst",
       "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=abf4d796b700e721",
+      "url": "https://www.indeed.com/viewjob?jk=1c22df2d5cdbc5c9",
       "posted": "2026-12-11",
-      "desc": "$150,000 - $175,000 a year Asset allocation recommendations for KKR balance sheet and client portfolios.",
+      "desc": "$150,000 - $175,000 a year Private credit and direct lending within the US Credit Solutions Group.",
+      "score": 61,
+      "reasons": "title: loan|originat|debt|credit; title: lending|lender; target city"
+    },
+    {
+      "id": "a083655dccc6ee49",
+      "source": "email:indeed",
+      "firm": "International Literary Properties",
+      "title": "Corporate Development Analyst",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=ede9136b0b56d5d7",
+      "posted": "2026-12-11",
+      "desc": "$90,000 - $100,000 a year FP&A workstreams, revenue and EBITDA forecasts for owned IP reflecting valuation assumptions.",
       "score": 55,
-      "reasons": "title: portfolio; target city"
+      "reasons": "title: development|valuation; target city"
     },
     {
-      "id": "0e7d5e5043e0226f",
+      "id": "c204cb812990ad70",
       "source": "email:indeed",
-      "firm": "JPMorganChase",
-      "title": "Public Finance - Investment Banking - Analyst",
+      "firm": "Populous",
+      "title": "Analyst, Real Estate Strategy",
       "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=713c2149c66f63e5",
+      "url": "https://www.indeed.com/viewjob?jk=e7be15f3a12b0c81",
       "posted": "2026-12-11",
-      "desc": "$110,000 - $125,000 a year Prepare client meeting materials and presentations.",
-      "score": 53,
-      "reasons": "title: investment; target city"
+      "desc": "$84,000 - $100,000 a year Real estate analysis methodologies, market analysis, precedent project analysis, basic financial modeling.",
+      "score": 55,
+      "reasons": "title: real estate; financial model; target city"
     },
     {
-      "id": "958bdc94c405b7ec",
+      "id": "dba956312e53d3d2",
       "source": "email:indeed",
-      "firm": "Resolution Life",
-      "title": "Securitized Portfolio Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=bcba67cb7d918627",
+      "firm": "Morningstar DBRS",
+      "title": "North American CMBS Credit Ratings, Analyst \u2013 Chicago",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=007275b31d7fe64a",
       "posted": "2026-12-11",
-      "desc": "$100,000 - $130,000 a year Portfolio Management team supporting investments across asset classes.",
+      "desc": "$92,000 - $115,817 a year Prepare underwriting templates for credit analysis of commercial real estate assets. Serve as backup analyst for CMBS transactions.",
       "score": 51,
-      "reasons": "title: portfolio; target city"
-    },
-    {
-      "id": "b311495e1b24a33d",
-      "source": "email:indeed",
-      "firm": "Goldman Sachs",
-      "title": "Asset & Wealth Management, Portfolio Strategy, Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=642f19f213669485",
-      "posted": "2026-12-11",
-      "desc": "$85,000 - $120,000 a year Private funds portfolio construction experience.",
-      "score": 51,
-      "reasons": "title: portfolio; target city"
+      "reasons": "title: loan|originat|debt|credit; target city"
     }
   ],
   "closed": [],
-  "failures": [],
+  "failures": [
+    "Greystone (workable): HTTPError"
+  ],
   "notify_min_score": 60,
   "notify": [
     {
-      "id": "e007ab4891184790",
+      "id": "72220730dedf74e3",
       "source": "email:indeed",
-      "firm": "StepStone Group",
-      "title": "Analyst/Associate, Co-Investment Monitoring - Private Debt",
+      "firm": "KKR",
+      "title": "C&M - US Credit Solutions Group (Private Credit/Direct Lending) - Associate/Analyst",
       "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=f48e00cb0bb08076",
+      "url": "https://www.indeed.com/viewjob?jk=1c22df2d5cdbc5c9",
       "posted": "2026-12-11",
-      "desc": "$100,000 - $140,000 a year Up to 2 years of experience in banking, consulting, asset management or private markets.",
-      "score": 63,
-      "reasons": "title: investment; title: loan|originat|debt|credit; target city"
-    },
-    {
-      "id": "2b48c66b86d970b6",
-      "source": "email:indeed",
-      "firm": "Swiss Re",
-      "title": "Asset Management - Derivatives Trade Support & Documentation Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=41cf35d950521cda",
-      "posted": "2026-12-11",
-      "desc": "$96,000 - $144,000 a year Trade capture, reconciliation and lifecycle management.",
-      "score": 60,
-      "reasons": "title: asset management; target city"
+      "desc": "$150,000 - $175,000 a year Private credit and direct lending within the US Credit Solutions Group.",
+      "score": 61,
+      "reasons": "title: loan|originat|debt|credit; title: lending|lender; target city"
     }
   ],
   "publish_needed": true
