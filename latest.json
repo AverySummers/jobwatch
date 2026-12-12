@@ -1,11 +1,61 @@
 {
-  "run": "2026-12-12T03:17:58.860897+00:00",
-  "fetched": 238,
-  "kept": 15,
-  "new": [],
+  "run": "2026-12-12T12:18:28.532924+00:00",
+  "fetched": 287,
+  "kept": 18,
+  "new": [
+    {
+      "id": "bab43f305e7be241",
+      "source": "email:indeed",
+      "firm": "Lincoln Property Company",
+      "title": "Analyst, Acquisitions and Development",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=0d85b73a4d2f8e9b",
+      "posted": "2026-12-12",
+      "desc": "$70,000 a year Market intel, lease comps, acquisitions and dispositions, offering memorandums.",
+      "score": 77,
+      "reasons": "title: acquisition; title: development|valuation; target city"
+    },
+    {
+      "id": "8e3bf70ca2962b5f",
+      "source": "email:indeed",
+      "firm": "Morningstar DBRS",
+      "title": "Credit Product & Data Management - Data Governance, Analyst - Toronto",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=37eb515170a47f98",
+      "posted": "2026-12-12",
+      "desc": "$61,837 - $90,689 a year Data governance.",
+      "score": 51,
+      "reasons": "title: loan|originat|debt|credit; target city"
+    },
+    {
+      "id": "c645c7b8875b8fec",
+      "source": "email:indeed",
+      "firm": "JPMorganChase",
+      "title": "Macro Credit Trading Desk - Analyst",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=d5cbc02307c641cf",
+      "posted": "2026-12-12",
+      "desc": "$110,000 - $125,000 a year Macro credit trading support.",
+      "score": 51,
+      "reasons": "title: loan|originat|debt|credit; target city"
+    }
+  ],
   "closed": [],
   "failures": [],
   "notify_min_score": 60,
-  "notify": [],
-  "publish_needed": false
+  "notify": [
+    {
+      "id": "bab43f305e7be241",
+      "source": "email:indeed",
+      "firm": "Lincoln Property Company",
+      "title": "Analyst, Acquisitions and Development",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=0d85b73a4d2f8e9b",
+      "posted": "2026-12-12",
+      "desc": "$70,000 a year Market intel, lease comps, acquisitions and dispositions, offering memorandums.",
+      "score": 77,
+      "reasons": "title: acquisition; title: development|valuation; target city"
+    }
+  ],
+  "publish_needed": true
 }
