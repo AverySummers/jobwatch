@@ -1,35 +1,25 @@
 {
-  "run": "2026-12-13T03:18:16.535585+00:00",
-  "fetched": 303,
-  "kept": 20,
+  "run": "2026-12-13T12:18:04.346047+00:00",
+  "fetched": 326,
+  "kept": 21,
   "new": [
     {
-      "id": "a40c3406dbf03dfd",
+      "id": "2f9f1b785f5b8051",
       "source": "email:indeed",
-      "firm": "Careers at KKR",
-      "title": "C&M - US Credit Solutions Group (Private Credit/Direct Lending) - Associate/Analyst",
+      "firm": "Mizuho Americas",
+      "title": "Energy (Oil & Gas) Credit Analyst",
       "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=1c22df2d5cdbc5c9",
+      "url": "https://www.indeed.com/viewjob?jk=b0ce6a6669d40ecc",
       "posted": "2026-12-13",
-      "desc": "$150,000 - $175,000 a year Private credit and direct lending",
-      "score": 57,
-      "reasons": "title: loan|originat|debt|credit; title: lending|lender; target city"
-    },
-    {
-      "id": "19327b663d5995d0",
-      "source": "email:indeed",
-      "firm": "Careers at KKR",
-      "title": "Portfolio Construction & Asset Allocation Analyst / Associate (Private Market)",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=abf4d796b700e721",
-      "posted": "2026-12-13",
-      "desc": "$150,000 - $175,000 a year Asset allocation recommendations for balance sheet and client portfolios",
-      "score": 51,
-      "reasons": "title: portfolio; target city"
+      "desc": "$152,500 - $185,000 a year Reviews and approves credit applications in the Americas",
+      "score": 59,
+      "reasons": "title: loan|originat|debt|credit; title: energy|renewable|infrastructure|solar|wind|storage|project finance|power; target city"
     }
   ],
   "closed": [],
-  "failures": [],
+  "failures": [
+    "Greystone (workable): HTTPError"
+  ],
   "notify_min_score": 60,
   "notify": [],
   "publish_needed": true
