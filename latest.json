@@ -1,26 +1,11 @@
 {
-  "run": "2026-12-13T12:18:04.346047+00:00",
+  "run": "2026-12-13T13:17:36.391322+00:00",
   "fetched": 326,
   "kept": 21,
-  "new": [
-    {
-      "id": "2f9f1b785f5b8051",
-      "source": "email:indeed",
-      "firm": "Mizuho Americas",
-      "title": "Energy (Oil & Gas) Credit Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=b0ce6a6669d40ecc",
-      "posted": "2026-12-13",
-      "desc": "$152,500 - $185,000 a year Reviews and approves credit applications in the Americas",
-      "score": 59,
-      "reasons": "title: loan|originat|debt|credit; title: energy|renewable|infrastructure|solar|wind|storage|project finance|power; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
-  "failures": [
-    "Greystone (workable): HTTPError"
-  ],
+  "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
