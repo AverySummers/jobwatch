@@ -1,11 +1,36 @@
 {
-  "run": "2026-12-13T02:17:51.529869+00:00",
-  "fetched": 295,
-  "kept": 18,
-  "new": [],
+  "run": "2026-12-13T03:18:16.535585+00:00",
+  "fetched": 303,
+  "kept": 20,
+  "new": [
+    {
+      "id": "a40c3406dbf03dfd",
+      "source": "email:indeed",
+      "firm": "Careers at KKR",
+      "title": "C&M - US Credit Solutions Group (Private Credit/Direct Lending) - Associate/Analyst",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=1c22df2d5cdbc5c9",
+      "posted": "2026-12-13",
+      "desc": "$150,000 - $175,000 a year Private credit and direct lending",
+      "score": 57,
+      "reasons": "title: loan|originat|debt|credit; title: lending|lender; target city"
+    },
+    {
+      "id": "19327b663d5995d0",
+      "source": "email:indeed",
+      "firm": "Careers at KKR",
+      "title": "Portfolio Construction & Asset Allocation Analyst / Associate (Private Market)",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=abf4d796b700e721",
+      "posted": "2026-12-13",
+      "desc": "$150,000 - $175,000 a year Asset allocation recommendations for balance sheet and client portfolios",
+      "score": 51,
+      "reasons": "title: portfolio; target city"
+    }
+  ],
   "closed": [],
   "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
