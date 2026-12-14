@@ -25,6 +25,7 @@ scoring:
   - software|engineer|data scientist|marketing|recruit
   - developer\b|accountant|accounting|technical|compliance|business intelligence|\bit\b|systems|payroll|hr\b|legal|paralegal|insurance|tax\b
   - property accountant|controller
+  - derivative|trade support|trading|\bwealth\b|public finance|investment banking|data governance|equity research|corporate development
   - business development|sales development|product development|talent development|software development
   - treasury|\badmin\b|azure|data engineer|data architect|program analyst|business analyst|operations analyst
   title_boost:

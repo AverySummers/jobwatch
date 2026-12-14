@@ -238,25 +238,37 @@ def open_db(path):
     return db
 
 
+def norm_firm(x):
+    x = re.sub(r"(?i)^careers at\s+|\s+careers$", "", (x or "").strip())
+    x = re.sub(r"(?i)[,.]?\s+(inc|llc|l\.?p|corp|corporation|co|n\.a)\.?$", "", x)
+    return re.sub(r"[^a-z0-9]", "", x.lower())
+
+
 def norm_key(j):
     f = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
-    return f(j["firm"]), f(j["title"]), f(j["location"].split(",")[0])
+    return norm_firm(j["firm"]), f(j["title"]), f(j["location"].split(",")[0])
 
 
 def upsert(db, jobs, now):
-    """Returns the list of jobs that are genuinely new (not seen from any source)."""
+    """Returns the list of jobs that are genuinely new (not seen from any source).
+    The same posting under two firm spellings or two sources counts once."""
     new = []
     for j in jobs:
-        row = db.execute("SELECT id FROM jobs WHERE id=?", (j["id"],)).fetchone()
+        row = db.execute("SELECT id, status FROM jobs WHERE id=?", (j["id"],)).fetchone()
         if row:
+            if row["status"] == "dup":
+                continue  # a duplicate we already folded into its first copy: stay closed
             db.execute("UPDATE jobs SET last_seen=?, closed=0, score=?, reasons=? WHERE id=?",
                        (now, j["score"], j["reasons"], j["id"]))
             continue
-        f, t, l = norm_key(j)  # cross source duplicate: same firm, title, city
-        dup = [r for r in db.execute("SELECT firm,title,location FROM jobs WHERE firm=? AND title=?",
-                                     (j["firm"], j["title"]))
-               if norm_key(dict(r)) == (f, t, l)]
-        if dup:
+        key = norm_key(j)
+        twin = None
+        for r in db.execute("SELECT id,firm,title,location FROM jobs WHERE status!='dup' AND closed IN (0,1)"):
+            if norm_key(dict(r)) == key:
+                twin = r["id"]
+                break
+        if twin:
+            db.execute("UPDATE jobs SET last_seen=?, closed=0 WHERE id=? AND source!='baseline'", (now, twin))
             continue
         db.execute("INSERT INTO jobs (id,source,firm,title,location,url,posted,desc,score,reasons,"
                    "first_seen,last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -264,6 +276,22 @@ def upsert(db, jobs, now):
                     j["posted"], j["desc"], j["score"], j["reasons"], now, now))
         new.append(j)
     return new
+
+
+def fold_duplicates(db):
+    """Old rows that are the same posting: keep the earliest, close the rest as 'dup'."""
+    seen, n = {}, 0
+    for r in db.execute("SELECT * FROM jobs WHERE status NOT IN ('dup','baseline') ORDER BY first_seen"):
+        r = dict(r)
+        if not r["title"]:
+            continue
+        k = norm_key(r)
+        if k in seen:
+            db.execute("UPDATE jobs SET closed=1, status='dup' WHERE id=?", (r["id"],))
+            n += 1
+        else:
+            seen[k] = r["id"]
+    return n
 
 
 UNDATED = {"icims", "workday", "jobvite"}
@@ -405,7 +433,8 @@ def collect(cfg, session):
             jobs += FETCHERS[kind](session, e)
             ok_firms.add(e["firm"])
         except Exception as ex:
-            failures.append(f"{e['firm']} ({kind}): {type(ex).__name__}")
+            code = getattr(getattr(ex, "response", None), "status_code", "")
+            failures.append(f"{e['firm']} ({kind}): {type(ex).__name__} {code}".strip())
     if cfg.get("inbox_file"):
         try:
             jobs += load_inbox(cfg["inbox_file"])
@@ -463,7 +492,9 @@ def run(cfg, out_dir, session=None):
             kept.append(j)
 
     db = open_db(out / "jobs.db")
+    fold_duplicates(db)
     new = upsert(db, kept, now)
+    fold_duplicates(db)
     # Sources with no posted date (iCIMS): the first time a firm is read, everything on its
     # board counts as already seen, so only postings that appear afterwards trigger alerts.
     undated = {e["firm"] for e in cfg.get("firms", []) if e.get("ats") in UNDATED}
