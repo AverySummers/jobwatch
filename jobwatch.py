@@ -345,7 +345,8 @@ def score_job(j, cfg, firm_weight=0):
     if loc and any(re.search(p, seg) for p in sc["locations"] for seg in segs):
         score += sc["location_points"]
         reasons.append("target city")
-    elif loc and not re.search(r"remote|hybrid|multiple|various|united states", loc):
+    elif loc and not (re.search(r"remote|hybrid|multiple|various", loc)
+                      or re.fullmatch(r"\s*(the )?(united states( of america)?|usa?|u\.s\.a?\.?)\s*", loc)):
         if sc.get("hard_location"):
             return 0, "rejected: outside target cities"
         score -= sc["off_location_penalty"]
