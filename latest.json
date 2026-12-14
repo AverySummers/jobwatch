@@ -1,13 +1,28 @@
 {
-  "run": "2026-12-14T20:17:46.748953+00:00",
-  "fetched": 338,
-  "kept": 23,
+  "run": "2026-12-14T21:17:46.253010+00:00",
+  "fetched": 335,
+  "kept": 15,
   "new": [],
-  "closed": [],
-  "failures": [
-    "Greystone (workable): HTTPError"
+  "closed": [
+    {
+      "id": "16c05a734ef68aac",
+      "source": "greenhouse",
+      "firm": "Northmarq",
+      "title": "Investment Analyst - Commercial Real Estate Finance",
+      "location": "Houston, Texas, United States",
+      "url": "https://job-boards.greenhouse.io/northmarq/jobs/5509954008",
+      "posted": "2026-12-14T11:54:11-05:00",
+      "desc": "At Northmarq, you can be part of something special. Northmarq is a unique capital markets resource for commercial real estate investors, providing our clients access to experts in debt, equity, investment sales, loan servicing, and fund management. We offer you a career path with best-in-class train",
+      "score": 61,
+      "reasons": "title: real estate; title: investment; argus; excel; financial model",
+      "first_seen": "2026-12-14T17:17:40.121373+00:00",
+      "last_seen": "2026-12-14T20:17:46.748953+00:00",
+      "closed": 0,
+      "status": "new"
+    }
   ],
+  "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
