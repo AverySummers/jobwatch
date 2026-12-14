@@ -1,24 +1,11 @@
 {
-  "run": "2026-12-14T03:18:05.841857+00:00",
-  "fetched": 335,
+  "run": "2026-12-14T12:18:11.356177+00:00",
+  "fetched": 336,
   "kept": 22,
-  "new": [
-    {
-      "id": "cca9468e198c276a",
-      "source": "email:indeed",
-      "firm": "Guggenheim Partners",
-      "title": "Experienced Associate, Investment Banking, Structured Products Origination",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=05c029093fb36b4b",
-      "posted": "2026-12-14",
-      "desc": "$175,000 a year Structured products origination banking",
-      "score": 59,
-      "reasons": "title: investment; title: loan|originat|debt|credit; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
   "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
