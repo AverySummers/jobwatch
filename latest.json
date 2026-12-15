@@ -1,13 +1,51 @@
 {
-  "run": "2026-12-15T03:17:46.417197+00:00",
-  "fetched": 327,
-  "kept": 12,
-  "new": [],
+  "run": "2026-12-15T13:18:09.968865+00:00",
+  "fetched": 340,
+  "kept": 14,
+  "new": [
+    {
+      "id": "7489e0ff1215af13",
+      "source": "email:indeed",
+      "firm": "Baker Tilly Advisory Group, LP",
+      "title": "Valuation Analyst - Real Estate Advisory",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=3326a1aa9495fafd",
+      "posted": "2026-12-15",
+      "desc": "$63,600 - $105,000 a year Assist on real estate valuation engagements.",
+      "score": 63,
+      "reasons": "title: development|valuation; title: real estate; target city"
+    },
+    {
+      "id": "b4691484b82bcd1f",
+      "source": "email:indeed",
+      "firm": "Level Equity",
+      "title": "Valuation Analyst",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=7b8eaba6f2dd02a7",
+      "posted": "2026-12-15",
+      "desc": "$102,000 - $156,000 a year Support residential and commercial real estate appraisals.",
+      "score": 55,
+      "reasons": "title: development|valuation; target city"
+    }
+  ],
   "closed": [],
   "failures": [
     "Greystone (workable): HTTPError 429"
   ],
   "notify_min_score": 60,
-  "notify": [],
-  "publish_needed": false
+  "notify": [
+    {
+      "id": "7489e0ff1215af13",
+      "source": "email:indeed",
+      "firm": "Baker Tilly Advisory Group, LP",
+      "title": "Valuation Analyst - Real Estate Advisory",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=3326a1aa9495fafd",
+      "posted": "2026-12-15",
+      "desc": "$63,600 - $105,000 a year Assist on real estate valuation engagements.",
+      "score": 63,
+      "reasons": "title: development|valuation; title: real estate; target city"
+    }
+  ],
+  "publish_needed": true
 }
