@@ -1,11 +1,48 @@
 {
-  "run": "2026-12-16T02:22:13.795449+00:00",
-  "fetched": 334,
-  "kept": 14,
-  "new": [],
+  "run": "2026-12-16T03:22:34.445113+00:00",
+  "fetched": 353,
+  "kept": 17,
+  "new": [
+    {
+      "id": "75a51682685a99ff",
+      "source": "email:indeed",
+      "firm": "State of New York - State Comptroller, Office of the",
+      "title": "Junior Investment Analyst (Special Investment Officer) Item #06889",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=638850e30a028592",
+      "posted": "2026-12-16",
+      "desc": "$86,644 - $114,370 a year Assist with constructing and maintaining spreadsheets, financial models and analyses on external managers.",
+      "score": 57,
+      "reasons": "title: investment; financial model; target city"
+    },
+    {
+      "id": "e42d0e6063fcf17f",
+      "source": "email:indeed",
+      "firm": "Fairstead ESC LLC",
+      "title": "Analyst, Development Operations",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=cf6e22f70c3ef21a",
+      "posted": "2026-12-16",
+      "desc": "$80,000 - $100,000 a year Asset-specific business plans to enhance value and mitigate risk.",
+      "score": 55,
+      "reasons": "title: development|valuation; target city"
+    },
+    {
+      "id": "e36dd6fbe56bc95d",
+      "source": "email:indeed",
+      "firm": "DEPARTMENT OF CORRECTION",
+      "title": "Infrastructure Procurement Analyst",
+      "location": "Queens, NY",
+      "url": "https://www.indeed.com/viewjob?jk=6ca3a4880bf9fc54",
+      "posted": "2026-12-16",
+      "desc": "$68,120 - $90,000 a year Public-sector procurement, facilities management and financial systems.",
+      "score": 53,
+      "reasons": "title: energy|renewable|infrastructure|solar|wind|storage|project finance|power; target city"
+    }
+  ],
   "closed": [],
   "failures": [],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
