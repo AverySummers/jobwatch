@@ -1,48 +1,73 @@
 {
-  "run": "2026-12-16T03:22:34.445113+00:00",
-  "fetched": 353,
-  "kept": 17,
+  "run": "2026-12-16T12:22:33.425871+00:00",
+  "fetched": 379,
+  "kept": 21,
   "new": [
     {
-      "id": "75a51682685a99ff",
+      "id": "916f367913435732",
       "source": "email:indeed",
-      "firm": "State of New York - State Comptroller, Office of the",
-      "title": "Junior Investment Analyst (Special Investment Officer) Item #06889",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=638850e30a028592",
+      "firm": "CIBC",
+      "title": "Private Banking Underwriter Analyst Chicago",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=93f80557516fa7fe",
       "posted": "2026-12-16",
-      "desc": "$86,644 - $114,370 a year Assist with constructing and maintaining spreadsheets, financial models and analyses on external managers.",
-      "score": 57,
-      "reasons": "title: investment; financial model; target city"
+      "desc": "$72,500 a year Underwriting documentation, credit memos and credit analysis.",
+      "score": 63,
+      "reasons": "title: underwrit; target city"
     },
     {
-      "id": "e42d0e6063fcf17f",
+      "id": "bdff1d5207b3c143",
       "source": "email:indeed",
-      "firm": "Fairstead ESC LLC",
-      "title": "Analyst, Development Operations",
+      "firm": "Houlihan Lokey",
+      "title": "2027 Financial Analyst, Portfolio Valuation and Fund Advisory Services (Japanese Fluency Required)",
       "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=cf6e22f70c3ef21a",
+      "url": "https://www.indeed.com/viewjob?jk=056139a29973b855",
       "posted": "2026-12-16",
-      "desc": "$80,000 - $100,000 a year Asset-specific business plans to enhance value and mitigate risk.",
-      "score": 55,
-      "reasons": "title: development|valuation; target city"
+      "desc": "$95,000 a year Class of 2027. English and Japanese fluency required.",
+      "score": 61,
+      "reasons": "title: development|valuation; title: portfolio; target city"
     },
     {
-      "id": "e36dd6fbe56bc95d",
+      "id": "a58110656d395b65",
       "source": "email:indeed",
-      "firm": "DEPARTMENT OF CORRECTION",
-      "title": "Infrastructure Procurement Analyst",
-      "location": "Queens, NY",
-      "url": "https://www.indeed.com/viewjob?jk=6ca3a4880bf9fc54",
+      "firm": "Ullico",
+      "title": "Portfolio Analyst",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=2c25c27ab4adf327",
       "posted": "2026-12-16",
-      "desc": "$68,120 - $90,000 a year Public-sector procurement, facilities management and financial systems.",
-      "score": 53,
-      "reasons": "title: energy|renewable|infrastructure|solar|wind|storage|project finance|power; target city"
+      "desc": "$85,000 - $120,000 a year Evaluate reports for management in a real estate mortgage financing group.",
+      "score": 51,
+      "reasons": "title: portfolio; target city"
     }
   ],
   "closed": [],
   "failures": [],
   "notify_min_score": 60,
-  "notify": [],
+  "notify": [
+    {
+      "id": "916f367913435732",
+      "source": "email:indeed",
+      "firm": "CIBC",
+      "title": "Private Banking Underwriter Analyst Chicago",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=93f80557516fa7fe",
+      "posted": "2026-12-16",
+      "desc": "$72,500 a year Underwriting documentation, credit memos and credit analysis.",
+      "score": 63,
+      "reasons": "title: underwrit; target city"
+    },
+    {
+      "id": "bdff1d5207b3c143",
+      "source": "email:indeed",
+      "firm": "Houlihan Lokey",
+      "title": "2027 Financial Analyst, Portfolio Valuation and Fund Advisory Services (Japanese Fluency Required)",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=056139a29973b855",
+      "posted": "2026-12-16",
+      "desc": "$95,000 a year Class of 2027. English and Japanese fluency required.",
+      "score": 61,
+      "reasons": "title: development|valuation; title: portfolio; target city"
+    }
+  ],
   "publish_needed": true
 }
