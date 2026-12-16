@@ -1,73 +1,11 @@
 {
-  "run": "2026-12-16T12:22:33.425871+00:00",
+  "run": "2026-12-16T13:22:15.243666+00:00",
   "fetched": 379,
   "kept": 21,
-  "new": [
-    {
-      "id": "916f367913435732",
-      "source": "email:indeed",
-      "firm": "CIBC",
-      "title": "Private Banking Underwriter Analyst Chicago",
-      "location": "Chicago, IL",
-      "url": "https://www.indeed.com/viewjob?jk=93f80557516fa7fe",
-      "posted": "2026-12-16",
-      "desc": "$72,500 a year Underwriting documentation, credit memos and credit analysis.",
-      "score": 63,
-      "reasons": "title: underwrit; target city"
-    },
-    {
-      "id": "bdff1d5207b3c143",
-      "source": "email:indeed",
-      "firm": "Houlihan Lokey",
-      "title": "2027 Financial Analyst, Portfolio Valuation and Fund Advisory Services (Japanese Fluency Required)",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=056139a29973b855",
-      "posted": "2026-12-16",
-      "desc": "$95,000 a year Class of 2027. English and Japanese fluency required.",
-      "score": 61,
-      "reasons": "title: development|valuation; title: portfolio; target city"
-    },
-    {
-      "id": "a58110656d395b65",
-      "source": "email:indeed",
-      "firm": "Ullico",
-      "title": "Portfolio Analyst",
-      "location": "Chicago, IL",
-      "url": "https://www.indeed.com/viewjob?jk=2c25c27ab4adf327",
-      "posted": "2026-12-16",
-      "desc": "$85,000 - $120,000 a year Evaluate reports for management in a real estate mortgage financing group.",
-      "score": 51,
-      "reasons": "title: portfolio; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
   "failures": [],
   "notify_min_score": 60,
-  "notify": [
-    {
-      "id": "916f367913435732",
-      "source": "email:indeed",
-      "firm": "CIBC",
-      "title": "Private Banking Underwriter Analyst Chicago",
-      "location": "Chicago, IL",
-      "url": "https://www.indeed.com/viewjob?jk=93f80557516fa7fe",
-      "posted": "2026-12-16",
-      "desc": "$72,500 a year Underwriting documentation, credit memos and credit analysis.",
-      "score": 63,
-      "reasons": "title: underwrit; target city"
-    },
-    {
-      "id": "bdff1d5207b3c143",
-      "source": "email:indeed",
-      "firm": "Houlihan Lokey",
-      "title": "2027 Financial Analyst, Portfolio Valuation and Fund Advisory Services (Japanese Fluency Required)",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=056139a29973b855",
-      "posted": "2026-12-16",
-      "desc": "$95,000 a year Class of 2027. English and Japanese fluency required.",
-      "score": 61,
-      "reasons": "title: development|valuation; title: portfolio; target city"
-    }
-  ],
-  "publish_needed": true
+  "notify": [],
+  "publish_needed": false
 }
