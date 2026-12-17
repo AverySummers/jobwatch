@@ -1,38 +1,13 @@
 {
-  "run": "2026-12-17T12:22:33.607066+00:00",
-  "fetched": 416,
+  "run": "2026-12-17T13:22:10.379791+00:00",
+  "fetched": 415,
   "kept": 23,
-  "new": [
-    {
-      "id": "6d8cf0f47c99789f",
-      "source": "email:indeed",
-      "firm": "Houlihan Lokey",
-      "title": "2028 Summer Financial Analyst - Power, Utilities & Renewables (Class of 2029) - New York",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=d2fd8afef18ddd75",
-      "posted": "2026-12-17",
-      "desc": "$110,000 a year Summer Financial Analysts in the Power, Utilities & Renewables Group will work on a variety of transactions including both sell-side and buy-side M&A mandates,\u2026",
-      "score": 53,
-      "reasons": "title: energy|renewable|infrastructure|solar|wind|storage|project finance|power; target city"
-    },
-    {
-      "id": "44e7d6e917c1b1f9",
-      "source": "email:indeed",
-      "firm": "New York State Housing Finance Agency",
-      "title": "Post Closing, Loan Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=8214191bdfe2866a",
-      "posted": "2026-12-17",
-      "desc": "$74,258 a year Achieving this mission requires a wide range of skills and backgrounds in public policy, administration, real estate, construction, finance, law, and many other\u2026",
-      "score": 51,
-      "reasons": "title: loan|originat|debt|credit; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
   "failures": [
     "Greystone (workable): HTTPError 429"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
