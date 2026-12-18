@@ -1,11 +1,10 @@
 {
-  "run": "2026-12-18T16:22:17.858507+00:00",
+  "run": "2026-12-18T17:22:16.409947+00:00",
   "fetched": 298,
   "kept": 26,
   "new": [],
   "closed": [],
   "failures": [
-    "Greystone (workable): HTTPError 429",
     "Hines (icims): HTTPError 504"
   ],
   "notify_min_score": 60,
