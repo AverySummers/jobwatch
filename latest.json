@@ -1,19 +1,19 @@
 {
-  "run": "2026-12-18T03:22:38.236181+00:00",
-  "fetched": 284,
-  "kept": 24,
+  "run": "2026-12-18T12:22:40.235635+00:00",
+  "fetched": 297,
+  "kept": 25,
   "new": [
     {
-      "id": "93a93f1ee4a92de2",
+      "id": "ab4af61aad7a1e55",
       "source": "email:indeed",
-      "firm": "400 Capital Management LLC",
-      "title": "Portfolio Strategy Analyst",
+      "firm": "PJT Partners",
+      "title": "2028 Summer Analyst \u2013 Park Hill Real Estate",
       "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=6689dd2c77b74949",
+      "url": "https://www.indeed.com/viewjob?jk=f15ce98a22c5a967",
       "posted": "2026-12-18",
-      "desc": "$106,000 - $158,000 a year This role combines quantitative analysis with clear client communication to inform portfolio construction, asset allocation, and ongoing strategy.",
+      "desc": "$120,000 a year Prior real estate and/or finance experience is preferred. Drafting marketing materials, including offering memoranda and presentations.",
       "score": 51,
-      "reasons": "title: portfolio; target city"
+      "reasons": "title: real estate; target city"
     }
   ],
   "closed": [],
