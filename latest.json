@@ -1,26 +1,14 @@
 {
-  "run": "2026-12-18T12:22:40.235635+00:00",
+  "run": "2026-12-18T13:22:19.620133+00:00",
   "fetched": 297,
   "kept": 25,
-  "new": [
-    {
-      "id": "ab4af61aad7a1e55",
-      "source": "email:indeed",
-      "firm": "PJT Partners",
-      "title": "2028 Summer Analyst \u2013 Park Hill Real Estate",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=f15ce98a22c5a967",
-      "posted": "2026-12-18",
-      "desc": "$120,000 a year Prior real estate and/or finance experience is preferred. Drafting marketing materials, including offering memoranda and presentations.",
-      "score": 51,
-      "reasons": "title: real estate; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
   "failures": [
+    "Greystone (workable): HTTPError 429",
     "Hines (icims): HTTPError 504"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
