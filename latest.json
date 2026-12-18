@@ -1,13 +1,26 @@
 {
-  "run": "2026-12-18T02:22:10.767439+00:00",
-  "fetched": 268,
-  "kept": 23,
-  "new": [],
+  "run": "2026-12-18T03:22:38.236181+00:00",
+  "fetched": 284,
+  "kept": 24,
+  "new": [
+    {
+      "id": "93a93f1ee4a92de2",
+      "source": "email:indeed",
+      "firm": "400 Capital Management LLC",
+      "title": "Portfolio Strategy Analyst",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=6689dd2c77b74949",
+      "posted": "2026-12-18",
+      "desc": "$106,000 - $158,000 a year This role combines quantitative analysis with clear client communication to inform portfolio construction, asset allocation, and ongoing strategy.",
+      "score": 51,
+      "reasons": "title: portfolio; target city"
+    }
+  ],
   "closed": [],
   "failures": [
     "Hines (icims): HTTPError 504"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
