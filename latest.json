@@ -1,13 +1,51 @@
 {
-  "run": "2026-12-19T01:22:19.499963+00:00",
-  "fetched": 259,
-  "kept": 19,
-  "new": [],
+  "run": "2026-12-19T02:22:21.424253+00:00",
+  "fetched": 265,
+  "kept": 23,
+  "new": [
+    {
+      "id": "b703a0d03c97755b",
+      "source": "email:indeed",
+      "firm": "Morgan Stanley",
+      "title": "MSIM \u2014 Asset-Backed Finance \u2014 Investment Analyst/Associate",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=f85ef007810784e2",
+      "posted": "2026-12-18",
+      "desc": "$110,000 - $225,000 a year Conduct research on macro themes, asset classes, originators, and target assets. MSIM ABF is focused on investment grade and investment grade-equivalent asset-\u2026",
+      "score": 53,
+      "reasons": "title: investment; target city"
+    },
+    {
+      "id": "4df99c46fdae4058",
+      "source": "email:indeed",
+      "firm": "KBRA",
+      "title": "CMBS / CRE - Adjacent Credit Ratings Analyst (NY)",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=4dd8a0d15677e135",
+      "posted": "2026-12-18",
+      "desc": "$100,000 - $125,000 a year Assist in developing approaches for evaluating cash flow, value and assigning credit ratings to CRE-adjacent asset classes, including asset classes new to\u2026",
+      "score": 51,
+      "reasons": "title: loan|originat|debt|credit; target city"
+    },
+    {
+      "id": "38e1ed4422f984af",
+      "source": "email:indeed",
+      "firm": "Royal Bank of Canada",
+      "title": "Analyst/ Associate, Bank Loan Finance Desk",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=1e2f15a72bfdd923",
+      "posted": "2026-12-18",
+      "desc": "$110,000 - $200,000 a year Coordinate asset level approvals and facility ratings within business risk. Leverage Finance, Securitization experience or credit risk management experience a\u2026",
+      "score": 51,
+      "reasons": "title: loan|originat|debt|credit; target city"
+    }
+  ],
   "closed": [],
   "failures": [
+    "Greystone (workable): HTTPError 429",
     "Hines (icims): HTTPError 504"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
