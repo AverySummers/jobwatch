@@ -1,13 +1,26 @@
 {
-  "run": "2026-12-20T03:22:14.685769+00:00",
-  "fetched": 224,
-  "kept": 22,
-  "new": [],
+  "run": "2026-12-20T12:22:43.809535+00:00",
+  "fetched": 240,
+  "kept": 23,
+  "new": [
+    {
+      "id": "eeca7b6e739b72ea",
+      "source": "email:indeed",
+      "firm": "Bank of America",
+      "title": "Commercial Credit Analyst - Global Commercial Banking",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=15c744279594c091",
+      "posted": "2026-12-20",
+      "desc": "$74,000 - $84,100 a year This job is responsible for supporting credit underwriting and monitoring for moderately complex client relationships. Assists with periodic portfolio reviews.",
+      "score": 51,
+      "reasons": "title: loan|originat|debt|credit; target city"
+    }
+  ],
   "closed": [],
   "failures": [
     "Hines (icims): HTTPError 504"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
