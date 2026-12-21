@@ -1,14 +1,39 @@
 {
-  "run": "2026-12-21T20:22:10.041557+00:00",
-  "fetched": 221,
-  "kept": 20,
-  "new": [],
+  "run": "2026-12-21T21:22:13.997871+00:00",
+  "fetched": 223,
+  "kept": 21,
+  "new": [
+    {
+      "id": "0038f7987bdc4347",
+      "source": "lever",
+      "firm": "Harrison Street",
+      "title": "Credit Associate",
+      "location": "New York, NY or Los Angeles, CA",
+      "url": "https://jobs.lever.co/harrisonst/278ad638-873a-4993-9123-5b6bb12ea6f8",
+      "posted": "2026-12-21",
+      "desc": "Harrison Street Asset Management (\"HSAM\") is a leading global alternative investment management firm focused on real estate, infrastructure, and credit strategies across North America and Europe. Headquartered in Chicago, Toronto, and London with offices across North America, Europe, Asia and the Middle East, the firm has over $110 billion in assets under management on behalf of institutional investors and registered investment advisors globally. Founded on a culture of innovation, HSAM is an early mover in alternative real estate and mid-market infrastructure. Today, the firm\u2019s global team, consisting of more than 520 professionals, is committed to creating long-term value through deep sector expertise and forward-thinking strategies. Harrison Street Asset Management (\u201cHSAM\u201d) is seeking an Associate to join the Real Estate Credit Strategies team. The Associate will play a key role in the evaluation, underwriting, and execution of new credit opportunities across HSAM\u2019s target sectors, including multifamily, student housing, senior housing, office, industrial, retail and hospitality. The position will primarily support West Coast originations and provide analytical, executional, and strategic support across the investment cycle. This position offers career development and an opportunity to contribute to the overall success of HSAM\u2019s Real Estate Credit Strategies team in a collaborative environment. The ideal candidate will be motivated, detail-oriented, and demonstrate a combination of applicable work experience and a passion for real estate investing.",
+      "score": 67,
+      "reasons": "title: loan|originat|debt|credit; multifamily|multi-family; target city"
+    }
+  ],
   "closed": [],
   "failures": [
-    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
-  "notify": [],
-  "publish_needed": false
+  "notify": [
+    {
+      "id": "0038f7987bdc4347",
+      "source": "lever",
+      "firm": "Harrison Street",
+      "title": "Credit Associate",
+      "location": "New York, NY or Los Angeles, CA",
+      "url": "https://jobs.lever.co/harrisonst/278ad638-873a-4993-9123-5b6bb12ea6f8",
+      "posted": "2026-12-21",
+      "desc": "Harrison Street Asset Management (\"HSAM\") is a leading global alternative investment management firm focused on real estate, infrastructure, and credit strategies across North America and Europe. Headquartered in Chicago, Toronto, and London with offices across North America, Europe, Asia and the Middle East, the firm has over $110 billion in assets under management on behalf of institutional investors and registered investment advisors globally. Founded on a culture of innovation, HSAM is an early mover in alternative real estate and mid-market infrastructure. Today, the firm\u2019s global team, consisting of more than 520 professionals, is committed to creating long-term value through deep sector expertise and forward-thinking strategies. Harrison Street Asset Management (\u201cHSAM\u201d) is seeking an Associate to join the Real Estate Credit Strategies team. The Associate will play a key role in the evaluation, underwriting, and execution of new credit opportunities across HSAM\u2019s target sectors, including multifamily, student housing, senior housing, office, industrial, retail and hospitality. The position will primarily support West Coast originations and provide analytical, executional, and strategic support across the investment cycle. This position offers career development and an opportunity to contribute to the overall success of HSAM\u2019s Real Estate Credit Strategies team in a collaborative environment. The ideal candidate will be motivated, detail-oriented, and demonstrate a combination of applicable work experience and a passion for real estate investing.",
+      "score": 67,
+      "reasons": "title: loan|originat|debt|credit; multifamily|multi-family; target city"
+    }
+  ],
+  "publish_needed": true
 }
