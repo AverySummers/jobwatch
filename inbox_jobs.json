@@ -3067,5 +3067,25 @@
   "via": "indeed",
   "seen": "2026-12-21",
   "jk": "a2a71a59276594ca"
+ },
+ {
+  "jk": "8c8b41795c6ecbb5",
+  "title": "Associate Data Analyst",
+  "firm": "Gartner",
+  "location": "Stamford, CT",
+  "salary": "$59,000 - $78,000 a year",
+  "snippet": "Associate data analyst.",
+  "via": "indeed",
+  "seen": "2026-12-21"
+ },
+ {
+  "jk": "8a5cac0fa54883b6",
+  "title": "Senior AML Business Analyst - Functional SME",
+  "firm": "NTT DATA",
+  "location": "New York, NY",
+  "salary": "",
+  "snippet": "AML business analyst, bank systems integration experience.",
+  "via": "indeed",
+  "seen": "2026-12-21"
  }
 ]
