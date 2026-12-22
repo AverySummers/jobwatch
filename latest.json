@@ -1,13 +1,64 @@
 {
-  "run": "2026-12-22T03:22:19.535899+00:00",
-  "fetched": 202,
-  "kept": 21,
-  "new": [],
+  "run": "2026-12-22T12:22:48.906735+00:00",
+  "fetched": 221,
+  "kept": 24,
+  "new": [
+    {
+      "id": "2213c23d04a8a741",
+      "source": "email:indeed",
+      "firm": "Bank of America",
+      "title": "Commercial Credit Underwriter - Global Commercial Banking Credit",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=660ab408121f535a",
+      "posted": "2026-12-22",
+      "desc": "$88,000 - $187,500 a year Partner with credit teammates, relationship management and product teams to develop strategic debt financing solutions. 1st shift (United States of America).",
+      "score": 69,
+      "reasons": "title: underwrit; title: loan|originat|debt|credit; target city"
+    },
+    {
+      "id": "0868d5e3474e09e4",
+      "source": "email:indeed",
+      "firm": "Deutsche Bank",
+      "title": "Real Estate Portfolio Reporting Analyst",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=024e444c67b219ae",
+      "posted": "2026-12-22",
+      "desc": "$75,000 - $123,000 a year The Real Estate CFO Analyst supports the Portfolio Managers in monitoring portfolio performance, conducting statistical and performance analyses and producing\u2026",
+      "score": 57,
+      "reasons": "title: real estate; title: portfolio; target city"
+    },
+    {
+      "id": "121ebd027b77ae88",
+      "source": "email:indeed",
+      "firm": "Reach Financial",
+      "title": "Credit Risk Analyst",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=1204151d2715fd99",
+      "posted": "2026-12-22",
+      "desc": "$90,000 - $110,000 a year Develop processes and tools to track, analyze and report monthly portfolio performance of various acquisition channels & drive credit insights.",
+      "score": 51,
+      "reasons": "title: loan|originat|debt|credit; target city"
+    }
+  ],
   "closed": [],
   "failures": [
+    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
-  "notify": [],
-  "publish_needed": false
+  "notify": [
+    {
+      "id": "2213c23d04a8a741",
+      "source": "email:indeed",
+      "firm": "Bank of America",
+      "title": "Commercial Credit Underwriter - Global Commercial Banking Credit",
+      "location": "Chicago, IL",
+      "url": "https://www.indeed.com/viewjob?jk=660ab408121f535a",
+      "posted": "2026-12-22",
+      "desc": "$88,000 - $187,500 a year Partner with credit teammates, relationship management and product teams to develop strategic debt financing solutions. 1st shift (United States of America).",
+      "score": 69,
+      "reasons": "title: underwrit; title: loan|originat|debt|credit; target city"
+    }
+  ],
+  "publish_needed": true
 }
