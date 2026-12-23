@@ -1,14 +1,39 @@
 {
-  "run": "2026-12-23T03:22:15.657973+00:00",
-  "fetched": 207,
-  "kept": 22,
-  "new": [],
+  "run": "2026-12-23T12:22:35.226376+00:00",
+  "fetched": 224,
+  "kept": 23,
+  "new": [
+    {
+      "id": "bc96c891f4a3e96e",
+      "source": "email:indeed",
+      "firm": "MUFG",
+      "title": "Analyst, Credit Underwriting and Portfolio Management - Diversified Industrials",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=69f9ecac069dd2e9",
+      "posted": "2026-12-23",
+      "desc": "$100,000 - $110,000 a year Support the management of the loan portfolio within the Diversified Industrials industry vertical. 1-2 years of substantive portfolio management, corporate\u2026",
+      "score": 75,
+      "reasons": "title: underwrit; title: portfolio; title: loan|originat|debt|credit; target city"
+    }
+  ],
   "closed": [],
   "failures": [
-    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
-  "notify": [],
-  "publish_needed": false
+  "notify": [
+    {
+      "id": "bc96c891f4a3e96e",
+      "source": "email:indeed",
+      "firm": "MUFG",
+      "title": "Analyst, Credit Underwriting and Portfolio Management - Diversified Industrials",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=69f9ecac069dd2e9",
+      "posted": "2026-12-23",
+      "desc": "$100,000 - $110,000 a year Support the management of the loan portfolio within the Diversified Industrials industry vertical. 1-2 years of substantive portfolio management, corporate\u2026",
+      "score": 75,
+      "reasons": "title: underwrit; title: portfolio; title: loan|originat|debt|credit; target city"
+    }
+  ],
+  "publish_needed": true
 }
