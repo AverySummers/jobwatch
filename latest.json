@@ -1,12 +1,10 @@
 {
-  "run": "2026-12-24T14:22:19.154111+00:00",
-  "fetched": 182,
-  "kept": 15,
+  "run": "2026-12-24T15:22:16.517867+00:00",
+  "fetched": 183,
+  "kept": 16,
   "new": [],
   "closed": [],
   "failures": [
-    "Harrison Street (lever): ReadTimeout",
-    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
