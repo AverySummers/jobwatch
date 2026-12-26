@@ -1,13 +1,27 @@
 {
-  "run": "2026-12-26T02:22:21.265006+00:00",
-  "fetched": 109,
-  "kept": 7,
-  "new": [],
+  "run": "2026-12-26T13:22:40.611102+00:00",
+  "fetched": 112,
+  "kept": 8,
+  "new": [
+    {
+      "id": "c52c26046b295735",
+      "source": "email:indeed",
+      "firm": "EDP Renewables",
+      "title": "Development Analyst - DG",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=d9678b3098dab165",
+      "posted": "2026-12-26",
+      "desc": "$71,440 - $89,300 a year 0-2 years of relevant experience in renewable energy project development.",
+      "score": 55,
+      "reasons": "title: development|valuation; target city"
+    }
+  ],
   "closed": [],
   "failures": [
+    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
