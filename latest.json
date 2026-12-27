@@ -1,14 +1,26 @@
 {
-  "run": "2026-12-27T00:22:12.365901+00:00",
-  "fetched": 104,
-  "kept": 8,
-  "new": [],
+  "run": "2026-12-27T12:22:31.754245+00:00",
+  "fetched": 113,
+  "kept": 9,
+  "new": [
+    {
+      "id": "8c1db3b984cfc6c1",
+      "source": "email:indeed",
+      "firm": "Blackstone Group",
+      "title": "Blackstone Infrastructure Partners - Institutional Client Solutions (ICS) - Product Specialist - Analyst",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=1fadc8de135d53b1",
+      "posted": "2026-12-27",
+      "desc": "$100,000 - $130,000 a year Work with infrastructure investment and portfolio operations teams.",
+      "score": 59,
+      "reasons": "title: energy|renewable|infrastructure|solar|wind|storage|project finance|power; target city"
+    }
+  ],
   "closed": [],
   "failures": [
-    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
