@@ -12,6 +12,9 @@ scoring:
   - bronx
   location_points: 15
   off_location_penalty: 20
+  applicants_penalty_at: 400
+  applicants_penalty: 12
+  repost_penalty: 12
   required_title:
   - analyst
   - associate

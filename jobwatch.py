@@ -207,7 +207,9 @@ def load_inbox(path):
         url = r.get("url") or (f"https://www.indeed.com/viewjob?jk={r['jk']}" if r.get("jk") else "")
         out.append(make_job("email:" + r.get("via", "alert"), r["firm"], r.get("jk") or url or r["title"],
                             r["title"], r.get("location", ""), url, r.get("seen", ""),
-                            " ".join(x for x in (r.get("salary", ""), r.get("snippet", "")) if x)))
+                            " ".join(x for x in (r.get("salary", ""), r.get("snippet", ""),
+                                                 f"{r['applicants']} applicants" if r.get("applicants") else "",
+                                                 "reposted" if r.get("reposted") else "") if x)))
     return out
 
 
@@ -263,12 +265,20 @@ def upsert(db, jobs, now):
             continue
         key = norm_key(j)
         twin = None
-        for r in db.execute("SELECT id,firm,title,location FROM jobs WHERE status!='dup' AND closed IN (0,1)"):
+        twin_closed = False
+        for r in db.execute("SELECT id,firm,title,location,closed FROM jobs WHERE status!='dup' AND closed IN (0,1)"):
             if norm_key(dict(r)) == key:
-                twin = r["id"]
+                twin, twin_closed = r["id"], bool(r["closed"])
                 break
         if twin:
-            db.execute("UPDATE jobs SET last_seen=?, closed=0 WHERE id=? AND source!='baseline'", (now, twin))
+            if twin_closed and j["source"] in FEED_SOURCES:
+                # It closed earlier and is back under a new id: a repost, not a first time posting.
+                pen = REPOST_PENALTY
+                db.execute("UPDATE jobs SET last_seen=?, closed=0, url=?, posted=?, score=MAX(0,score-?), "
+                           "reasons=CASE WHEN reasons LIKE '%reposted%' THEN reasons ELSE reasons||'; reposted' END "
+                           "WHERE id=? AND source!='baseline'", (now, j["url"], j["posted"], pen, twin))
+            else:
+                db.execute("UPDATE jobs SET last_seen=?, closed=0 WHERE id=? AND source!='baseline'", (now, twin))
             continue
         db.execute("INSERT INTO jobs (id,source,firm,title,location,url,posted,desc,score,reasons,"
                    "first_seen,last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -294,6 +304,7 @@ def fold_duplicates(db):
     return n
 
 
+REPOST_PENALTY = 12
 UNDATED = {"icims", "workday", "jobvite"}
 DETAIL_PAGES = {"icims", "jobvite"}  # sources whose list pages carry no requirements text
 FEED_SOURCES = tuple(FETCHERS)  # only these can prove a posting is gone; email alerts cannot
@@ -397,6 +408,15 @@ def score_job(j, cfg, firm_weight=0):
             return 0, f"rejected: asks {lo}-{hi} years of experience"
         if hi is None and lo >= cap:
             return 0, f"rejected: asks {lo}+ years of experience"
+
+    # Crowded or recycled postings: lots of applicants, or a repost rather than a first time posting.
+    m = re.search(r"([\d,]{3,6})\+?\s+applicants", text)
+    if m and int(m.group(1).replace(",", "")) >= sc.get("applicants_penalty_at", 400):
+        score -= sc.get("applicants_penalty", 12)
+        reasons.append(f"{m.group(1)}+ applicants")
+    if re.search(r"\breposted\b", text):
+        score -= sc.get("repost_penalty", 12)
+        reasons.append("reposted")
 
     score += firm_weight
     return max(0, min(100, score)), "; ".join(reasons)
