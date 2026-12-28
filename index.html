@@ -27,7 +27,7 @@ let ROWS=[],LATEST=null;
 const fmt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
 async function load(){
   const btn=document.getElementById("btn"),meta=document.getElementById("meta");
-  btn.disabled=true;meta.textContent="Loading...";
+  btn.disabled=true;btn.textContent="Refreshing...";meta.textContent="Loading...";
   try{
     const t=Date.now();
     const [jobs,latest]=await Promise.all([
@@ -47,8 +47,10 @@ async function load(){
     rows.sort((a,b)=>b[0].score-a[0].score||(a[1]??99)-(b[1]??99));
     const ago=a=>a===null?"date unknown":a<=0?"posted today":"posted "+a+" day"+(a==1?"":"s")+" ago";
     ROWS=rows;LATEST=latest;render();
+    const n=new Date(),hm=n.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+    meta.textContent+=" Page reloaded at "+hm+". The list is re-read from the hourly check, so it only changes after the next check runs (at about :20 past each hour).";
   }catch(e){meta.textContent="Could not load the job list. Try again in a minute."}
-  btn.disabled=false;
+  btn.disabled=false;btn.textContent="Refresh";
 }
 function render(){
   const hide=document.getElementById("hide").checked,meta=document.getElementById("meta");
