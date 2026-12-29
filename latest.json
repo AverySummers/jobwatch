@@ -1,46 +1,13 @@
 {
-  "run": "2026-12-29T00:22:11.747437+00:00",
+  "run": "2026-12-29T01:22:15.233065+00:00",
   "fetched": 101,
   "kept": 23,
   "new": [],
-  "closed": [
-    {
-      "id": "0038f7987bdc4347",
-      "source": "lever",
-      "firm": "Harrison Street",
-      "title": "Credit Associate",
-      "location": "New York, NY or Los Angeles, CA",
-      "url": "https://jobs.lever.co/harrisonst/278ad638-873a-4993-9123-5b6bb12ea6f8",
-      "posted": "2026-12-21",
-      "desc": "Harrison Street Asset Management (\"HSAM\") is a leading global alternative investment management firm focused on real estate, infrastructure, and credit strategies across North America and Europe. Headquartered in Chicago, Toronto, and London with offices across North America, Europe, Asia and the Mi",
-      "score": 67,
-      "reasons": "title: loan|originat|debt|credit; multifamily|multi-family; target city",
-      "first_seen": "2026-12-21T21:22:13.997871+00:00",
-      "last_seen": "2026-12-28T23:22:19.057925+00:00",
-      "closed": 0,
-      "status": "new"
-    },
-    {
-      "id": "fe99ec64a3adf8c6",
-      "source": "greenhouse",
-      "firm": "RXR",
-      "title": "Analyst, Portfolio Manager",
-      "location": "New York",
-      "url": "https://job-boards.greenhouse.io/rxr/jobs/5515005008",
-      "posted": "2026-12-18T10:17:57-05:00",
-      "desc": "Headquartered in New York with a nationally-scaled platform, RXR is a 450+ person, vertically integrated investment manager with expertise in a wide array of value creation activities, including acquisitions, asset and portfolio management, property operations, development, construction, leasing, an",
-      "score": 63,
-      "reasons": "title: portfolio; excel; financial model; target city",
-      "first_seen": "2026-12-18T15:22:19.474060+00:00",
-      "last_seen": "2026-12-28T23:22:19.057925+00:00",
-      "closed": 0,
-      "status": "new"
-    }
-  ],
+  "closed": [],
   "failures": [
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
