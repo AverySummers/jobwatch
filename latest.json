@@ -1,14 +1,64 @@
 {
-  "run": "2026-12-29T17:22:20.229012+00:00",
-  "fetched": 114,
-  "kept": 23,
-  "new": [],
+  "run": "2026-12-29T19:22:30.472309+00:00",
+  "fetched": 119,
+  "kept": 27,
+  "new": [
+    {
+      "id": "d431563f93801bf9",
+      "source": "email:linkedin",
+      "firm": "Invenergy",
+      "title": "Associate, Asset Management",
+      "location": "Chicago",
+      "url": "https://www.linkedin.com/jobs/view/4503901394/",
+      "posted": "2026-12-29",
+      "desc": "LinkedIn recommendation",
+      "score": 64,
+      "reasons": "title: asset management; target city"
+    },
+    {
+      "id": "b4ca2a2212ad5b28",
+      "source": "email:linkedin",
+      "firm": "Lument",
+      "title": "Associate, Asset Management - Construction",
+      "location": "United States",
+      "url": "https://www.linkedin.com/jobs/view/4497544617/",
+      "posted": "2026-12-29",
+      "desc": "LinkedIn recommendation",
+      "score": 49,
+      "reasons": "title: asset management"
+    },
+    {
+      "id": "172989f5532cd934",
+      "source": "email:linkedin",
+      "firm": "ORIX Corporation USA",
+      "title": "Associate, Asset Management - Construction",
+      "location": "United States (Remote)",
+      "url": "https://www.linkedin.com/jobs/view/4498595461/",
+      "posted": "2026-12-29",
+      "desc": "LinkedIn recommendation",
+      "score": 45,
+      "reasons": "title: asset management"
+    }
+  ],
   "closed": [],
   "failures": [
     "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
-  "notify": [],
-  "publish_needed": false
+  "notify": [
+    {
+      "id": "d431563f93801bf9",
+      "source": "email:linkedin",
+      "firm": "Invenergy",
+      "title": "Associate, Asset Management",
+      "location": "Chicago",
+      "url": "https://www.linkedin.com/jobs/view/4503901394/",
+      "posted": "2026-12-29",
+      "desc": "LinkedIn recommendation",
+      "score": 64,
+      "reasons": "title: asset management; target city"
+    }
+  ],
+  "publish_needed": true
 }
