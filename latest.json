@@ -1,14 +1,38 @@
 {
-  "run": "2026-12-30T03:22:27.753220+00:00",
-  "fetched": 101,
-  "kept": 23,
-  "new": [],
+  "run": "2026-12-30T13:22:46.074673+00:00",
+  "fetched": 109,
+  "kept": 25,
+  "new": [
+    {
+      "id": "0b6f1b8eb15b8147",
+      "source": "email:indeed",
+      "firm": "Amazon.com Services LLC",
+      "title": "Investment Analyst, Strategy & Markets",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=6ffc3874586046bb",
+      "posted": "2026-12-30",
+      "desc": "$66,300 - $109,200 a year Portfolio management and credit risk concepts; reconciliation of portfolio data.",
+      "score": 53,
+      "reasons": "title: investment; target city"
+    },
+    {
+      "id": "c87add9f147d1f93",
+      "source": "email:indeed",
+      "firm": "MUFG",
+      "title": "Credit Analyst, Japanese Corporate Bank (JCB) - Associate",
+      "location": "New York, NY",
+      "url": "https://www.indeed.com/viewjob?jk=019ec48583a74539",
+      "posted": "2026-12-30",
+      "desc": "$93,000 - $110,000 a year Lead new deals with moderate complexity from the credit underwriting perspective.",
+      "score": 51,
+      "reasons": "title: loan|originat|debt|credit; target city"
+    }
+  ],
   "closed": [],
   "failures": [
-    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
