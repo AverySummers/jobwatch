@@ -1,38 +1,13 @@
 {
-  "run": "2026-12-31T13:22:47.785638+00:00",
+  "run": "2026-12-31T14:22:11.904163+00:00",
   "fetched": 109,
   "kept": 21,
-  "new": [
-    {
-      "id": "02547afe8ddb4c9a",
-      "source": "email:indeed",
-      "firm": "Townhouse Partners",
-      "title": "Commercial Real Estate Analyst",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=35a218aa707ab763",
-      "posted": "2026-12-31",
-      "desc": "$85,000 a year Underwriting commercial real estate transactions and preparing market analysis reports. At least 2 years of experience in a financial analysis role or related\u2026",
-      "score": 51,
-      "reasons": "title: real estate; target city"
-    },
-    {
-      "id": "2dce9d3e2189ac1f",
-      "source": "email:indeed",
-      "firm": "HSBC",
-      "title": "Associate, Institutional Portfolio Group (IPG)",
-      "location": "New York, NY",
-      "url": "https://www.indeed.com/viewjob?jk=5762ee26536727ae",
-      "posted": "2026-12-31",
-      "desc": "$150,000 - $175,000 a year Support origination and execution across HSBC capabilities including cash management, custody, trade, lending, capital markets and asset finance.",
-      "score": 51,
-      "reasons": "title: portfolio; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
   "failures": [
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
