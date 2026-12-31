@@ -1,14 +1,11 @@
 {
-  "run": "2026-12-31T19:22:25.003943+00:00",
-  "fetched": 106,
+  "run": "2026-12-31T20:22:14.115881+00:00",
+  "fetched": 109,
   "kept": 21,
   "new": [],
   "closed": [],
   "failures": [
-    "Greystone (workable): HTTPError 429",
-    "Hines (icims): ProxyError",
-    "Oak Hill Advisors (greenhouse): HTTPError 429",
-    "StepStone (greenhouse): HTTPError 429"
+    "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
