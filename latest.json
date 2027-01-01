@@ -1,27 +1,13 @@
 {
-  "run": "2027-01-01T13:22:39.456795+00:00",
+  "run": "2027-01-01T14:22:10.520518+00:00",
   "fetched": 105,
   "kept": 19,
-  "new": [
-    {
-      "id": "435e98eb83c3b4df",
-      "source": "email:indeed",
-      "firm": "Wells Fargo",
-      "title": "2028 Commercial Real Estate Summer Analyst Program - Early Careers",
-      "location": "Chicago, IL",
-      "url": "https://www.indeed.com/viewjob?jk=5ab313c2f771c93a",
-      "posted": "2027-01-01",
-      "desc": "$48 - $53 an hour Wells Fargo Corporate & Investment Banking (CIB) serves a broad base of more than 15,000 corporate and institutional clients, including over 70% of the S&P 500,\u2026",
-      "score": 51,
-      "reasons": "title: real estate; target city"
-    }
-  ],
+  "new": [],
   "closed": [],
   "failures": [
-    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": true
+  "publish_needed": false
 }
