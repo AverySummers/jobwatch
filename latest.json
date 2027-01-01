@@ -1,13 +1,26 @@
 {
-  "run": "2027-01-01T01:22:13.147388+00:00",
-  "fetched": 89,
-  "kept": 17,
-  "new": [],
+  "run": "2027-01-01T02:22:15.870974+00:00",
+  "fetched": 90,
+  "kept": 18,
+  "new": [
+    {
+      "id": "e3427cc7ffafdd1e",
+      "source": "email:linkedin",
+      "firm": "Fifth Third Bank",
+      "title": "Corporate Client / Healthcare Real Estate Analyst",
+      "location": "Chicago, IL",
+      "url": "https://www.linkedin.com/comm/jobs/view/4499380142/",
+      "posted": "2027-01-01",
+      "desc": "Top applicant. Based on your acquisitions analyst alert.",
+      "score": 51,
+      "reasons": "title: real estate; target city"
+    }
+  ],
   "closed": [],
   "failures": [
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
   "notify": [],
-  "publish_needed": false
+  "publish_needed": true
 }
