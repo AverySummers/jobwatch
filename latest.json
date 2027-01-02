@@ -1,10 +1,11 @@
 {
-  "run": "2027-01-02T03:22:19.582443+00:00",
-  "fetched": 103,
+  "run": "2027-01-02T12:22:45.014504+00:00",
+  "fetched": 118,
   "kept": 20,
   "new": [],
   "closed": [],
   "failures": [
+    "Greystone (workable): HTTPError 429",
     "Hines (icims): ProxyError"
   ],
   "notify_min_score": 60,
